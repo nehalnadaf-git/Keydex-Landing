@@ -8,7 +8,14 @@ export function FounderNote() {
   return (
     <section id="founder" className="py-20 sm:py-28 bg-white border-t border-slate-200/80">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-50 via-white to-blue-50/30 border border-slate-200 shadow-sm relative overflow-hidden">
+        <div
+          className="rounded-3xl p-8 sm:p-12 border border-[#CFE3FF] shadow-sm relative overflow-hidden"
+          style={{
+            backgroundColor: '#FFFFFF',
+            backgroundImage:
+              'radial-gradient(60% 80% at 100% 100%, rgba(0, 122, 255, 0.10) 0%, rgba(124, 194, 255, 0.14) 40%, rgba(255, 255, 255, 0) 100%)',
+          }}
+        >
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 text-center sm:text-left">
             {/* Founder Avatar with Porcelain Elevation */}
             <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-lg shrink-0 ring-4 ring-slate-100">

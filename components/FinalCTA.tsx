@@ -12,8 +12,23 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
     <footer className="pt-20 pb-12 bg-white border-t border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Call to Action Card */}
-        <div className="rounded-3xl p-8 sm:p-14 bg-gradient-to-b from-slate-900 to-black text-white text-center shadow-xl relative overflow-hidden mb-16">
-          <div className="max-w-2xl mx-auto space-y-4">
+        <div
+          className="rounded-3xl p-8 sm:p-14 text-white text-center shadow-xl relative overflow-hidden mb-16 border border-[#0A84FF]/25"
+          style={{
+            backgroundColor: '#0C1018',
+            backgroundImage:
+              'radial-gradient(65% 80% at 95% 100%, rgba(24, 79, 245, 0.34) 0%, rgba(10, 132, 255, 0.14) 45%, rgba(12, 16, 24, 0) 100%), radial-gradient(50% 50% at 5% 0%, rgba(118, 188, 255, 0.09) 0%, rgba(12, 16, 24, 0) 100%)',
+          }}
+        >
+          <div className="max-w-2xl mx-auto space-y-4 relative z-10">
+            <div className="w-11 h-11 relative mx-auto mb-2">
+              <Image
+                src="/kd-badge-dark.webp"
+                alt="Keydex"
+                fill
+                className="object-contain"
+              />
+            </div>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-hero text-white leading-tight">
               Never Switch <br /> Apps Again.
             </h2>
@@ -76,8 +91,8 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
         {/* Footer Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-slate-200/80 text-[13px] text-slate-500">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 relative flex items-center justify-center">
-              <Image src="/logo-light.webp" alt="Keydex" fill className="object-contain" />
+            <div className="w-7 h-7 relative flex items-center justify-center">
+              <Image src="/kd-badge-light.webp" alt="Keydex" fill className="object-contain" />
             </div>
             <span className="font-semibold text-shark">Keydex</span>
             <span>·</span>

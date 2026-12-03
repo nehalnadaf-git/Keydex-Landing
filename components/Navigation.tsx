@@ -44,12 +44,12 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2 group"
           >
-            <div className="w-9 h-9 relative flex items-center justify-center">
+            <div className="w-8 h-8 relative flex items-center justify-center">
               <Image
-                src="/logo-light.webp"
+                src="/kd-badge-light.webp"
                 alt="Keydex Logo"
-                width={36}
-                height={36}
+                width={32}
+                height={32}
                 className="object-contain"
                 priority
               />

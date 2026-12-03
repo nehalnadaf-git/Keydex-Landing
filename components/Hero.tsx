@@ -86,7 +86,7 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
         <h1 className="text-[34px] sm:text-6xl md:text-7xl font-bold tracking-hero text-shark leading-[1.1] max-w-4xl mx-auto">
           <span>Never Switch</span>
           <br />
-          <span className="bg-gradient-to-r from-accent via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#007AFF] via-[#184FF5] to-[#3B8CFF] bg-clip-text text-transparent">
             Apps Again.
           </span>
         </h1>
@@ -163,7 +163,7 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
           onMouseLeave={() => setIsPaused(false)}
         >
           {/* Subtle Backlight Glow */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-accent/20 via-blue-500/15 to-indigo-500/20 blur-3xl rounded-full transform scale-110 -z-10" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#007AFF]/20 via-[#184FF5]/15 to-[#76BCFF]/20 blur-3xl rounded-full transform scale-110 -z-10" />
 
           {/* Stationary Phone Chassis with Smooth Cross-Fading Screenshots */}
           <div className="relative w-full aspect-[9/16] filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.20)] select-none">
