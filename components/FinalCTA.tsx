@@ -21,12 +21,12 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
           }}
         >
           <div className="max-w-2xl mx-auto space-y-4 relative z-10">
-            <div className="w-11 h-11 relative mx-auto mb-2">
+            <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] relative mx-auto mb-3 rounded-2xl overflow-hidden shadow-lg border border-white/15">
               <Image
-                src="/kd-badge-dark.webp"
-                alt="Keydex"
+                src="/logo-dark.webp"
+                alt="Keydex App Icon"
                 fill
-                className="object-contain"
+                className="object-cover"
               />
             </div>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-hero text-white leading-tight">
