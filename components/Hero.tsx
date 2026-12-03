@@ -75,13 +75,13 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
   return (
     <section className="relative pt-24 pb-16 sm:pt-40 sm:pb-28 overflow-hidden ambient-glow">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        {/* Main Light App Icon */}
-        <div className="w-20 h-20 sm:w-[88px] sm:h-[88px] relative mx-auto mb-5 rounded-[22px] overflow-hidden shadow-md border border-slate-200/80 bg-white">
+        {/* Main Light Keyboard Mark */}
+        <div className="w-20 h-20 sm:w-[92px] sm:h-[92px] relative mx-auto mb-5">
           <Image
-            src="/logo-light.webp"
-            alt="Keydex App Icon"
+            src="/keyboard-mark-light.webp"
+            alt="Keydex"
             fill
-            className="object-cover"
+            className="object-contain"
             priority
           />
         </div>
