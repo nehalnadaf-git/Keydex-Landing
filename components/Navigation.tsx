@@ -34,9 +34,8 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-xs ${
-          scrolled ? 'py-3 bg-white/90 shadow-sm' : 'py-3.5 sm:py-4'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-xs ${scrolled ? 'py-3 bg-white/90 shadow-sm' : 'py-3.5 sm:py-4'
+          }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Brand Logo */}
@@ -45,12 +44,12 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2 group"
           >
-            <div className="w-8 h-8 relative flex items-center justify-center">
+            <div className="w-9 h-9 relative flex items-center justify-center">
               <Image
                 src="/logo-light.webp"
                 alt="Keydex Logo"
-                width={32}
-                height={32}
+                width={36}
+                height={36}
                 className="object-contain"
                 priority
               />
