@@ -13,7 +13,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'How secure is the personal data and document vault?',
     answer:
-      'Your data is protected by complete on-device isolation. Keydex operates with zero network access, meaning your files and shortcuts are never transmitted, stored online, or analyzed. What stays on your phone, stays on your phone.',
+      'Your shortcuts, files, and keystrokes are isolated strictly on your device. Keydex has zero cloud storage and zero keystroke tracking—what stays on your phone, stays on your phone.',
     highlight: 'Offline Armored Vault',
   },
   {
@@ -43,8 +43,8 @@ const FAQS: FAQItem[] = [
   {
     question: 'Which mobile platforms are supported?',
     answer:
-      'Keydex is built natively for both iOS and Android. Your typing speed, shortcuts, and privacy guarantees remain identical across iPhone and Android devices.',
-    highlight: 'iOS & Android Native',
+      'Keydex is launching natively on Android first, with full Google Play support. An iPhone keyboard version is planned next.',
+    highlight: 'Android First · iOS Coming Soon',
   },
 ];
 

@@ -33,9 +33,9 @@ export function OfflineSecurity() {
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-shark shadow-2xs">
                 <WifiOff size={18} />
               </div>
-              <h4 className="font-bold text-shark text-[15px] tracking-tight">Zero Internet Access</h4>
+              <h4 className="font-bold text-shark text-[15px] tracking-tight">Zero Keystroke Tracking</h4>
               <p className="text-[13px] text-shark-muted tracking-body leading-relaxed">
-                Keydex has zero internet capability. No trackers, no analytics, and no remote servers—ever.
+                Your typing, passwords, and clipboard stay offline. No keystroke logs, no analytics, and no remote vault servers—ever.
               </p>
             </div>
 
@@ -53,9 +53,9 @@ export function OfflineSecurity() {
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-shark shadow-2xs">
                 <Lock size={18} />
               </div>
-              <h4 className="font-bold text-shark text-[15px] tracking-tight">Biometric Shield</h4>
+              <h4 className="font-bold text-shark text-[15px] tracking-tight">Password Field Safe</h4>
               <p className="text-[13px] text-shark-muted tracking-body leading-relaxed">
-                Protect your private items, bank details, and identity documents with your fingerprint or Face ID.
+                Automatically pauses predictions and lexicon learning in password and incognito fields across all apps.
               </p>
             </div>
           </div>

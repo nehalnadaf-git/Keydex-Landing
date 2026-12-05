@@ -99,7 +99,7 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
             <span>© {new Date().getFullYear()} All rights reserved.</span>
           </div>
 
-          <div className="flex items-center gap-6 font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-6 font-medium">
             <a href="#how-it-works" className="hover:text-shark transition-colors">
               How It Works
             </a>
@@ -109,11 +109,11 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
             <a href="#showcase" className="hover:text-shark transition-colors">
               Screens
             </a>
-            <a href="#security" className="hover:text-shark transition-colors">
-              Privacy
+            <a href="/privacy" className="hover:text-shark transition-colors">
+              Privacy Policy
             </a>
-            <a href="#faq" className="hover:text-shark transition-colors">
-              FAQ
+            <a href="/terms" className="hover:text-shark transition-colors">
+              Terms
             </a>
           </div>
         </div>

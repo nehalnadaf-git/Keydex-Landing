@@ -8,14 +8,20 @@ export interface WaitlistSubmission {
   referrer?: string;
 }
 
-// Google Forms submission endpoint
-// Email is captured via "Responder input" setting → field name: emailAddress
-// Platform question entry ID: entry.333660383
-const GOOGLE_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdtS7b4OIbG_OBl6UH5o5Lmjo3BrmVrWeDqXtRb0oMoy7JCWw/formResponse';
+const GOOGLE_FORM_PLATFORM_ENTRY =
+  process.env.GOOGLE_FORM_PLATFORM_ENTRY || 'entry.333660383';
 
-// Local CSV backup — always written first so no submission is ever lost
-async function saveToLocalBackup(data: WaitlistSubmission) {
+function sanitizeCsvCell(value: string): string {
+  const cleaned = value.replace(/[\r\n\t]+/g, ' ').trim();
+  const safe = /^[=+\-@\t\r]/.test(cleaned) ? `'${cleaned}` : cleaned;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+// Local CSV backup for local development only; disabled on ephemeral serverless hosts (e.g., Vercel)
+async function saveToLocalDevBackup(data: WaitlistSubmission): Promise<boolean> {
+  if (process.env.VERCEL === '1' || process.env.NODE_ENV === 'production') {
+    return false;
+  }
   try {
     const dataDir = path.join(process.cwd(), 'data');
     if (!fs.existsSync(dataDir)) {
@@ -25,7 +31,13 @@ async function saveToLocalBackup(data: WaitlistSubmission) {
     const csvPath = path.join(dataDir, 'waitlist.csv');
     const timestamp = new Date().toISOString();
     const platformLabel = data.platform === 'ios' ? 'iOS' : 'Android';
-    const row = `"${timestamp}","${data.email.replace(/"/g, '""')}","${platformLabel}","${(data.referrer || '').replace(/"/g, '""')}"\n`;
+    const row =
+      [
+        sanitizeCsvCell(timestamp),
+        sanitizeCsvCell(data.email),
+        sanitizeCsvCell(platformLabel),
+        sanitizeCsvCell(data.referrer || ''),
+      ].join(',') + '\n';
 
     if (!fs.existsSync(csvPath)) {
       const header = 'timestamp,email,platform,referrer\n';
@@ -33,21 +45,25 @@ async function saveToLocalBackup(data: WaitlistSubmission) {
     } else {
       await fs.promises.appendFile(csvPath, row, 'utf8');
     }
+    return true;
   } catch (err) {
     console.error('[Waitlist Local Backup Error]:', err);
+    return false;
   }
 }
 
-// Submit to Google Forms (which routes directly into the linked Google Sheet)
-async function submitToGoogleForms(data: WaitlistSubmission): Promise<boolean> {
+async function submitToGoogleForms(
+  formUrl: string,
+  data: WaitlistSubmission
+): Promise<boolean> {
   try {
     const platformLabel = data.platform === 'ios' ? 'iOS' : 'Android';
 
     const body = new URLSearchParams();
-    body.append('emailAddress', data.email);                 // Captured by "Responder input"
-    body.append('entry.333660383', platformLabel);          // "Platform" question
+    body.append('emailAddress', data.email);
+    body.append(GOOGLE_FORM_PLATFORM_ENTRY, platformLabel);
 
-    const response = await fetch(GOOGLE_FORM_URL, {
+    const response = await fetch(formUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -56,10 +72,7 @@ async function submitToGoogleForms(data: WaitlistSubmission): Promise<boolean> {
       redirect: 'follow',
     });
 
-    // Google Forms redirects to a thank-you page on success (200 or 302→200)
-    // Any 2xx or redirect means success
     if (response.ok || response.status === 0) {
-      console.log('[Google Forms] Submitted:', data.email);
       return true;
     }
 
@@ -73,18 +86,33 @@ async function submitToGoogleForms(data: WaitlistSubmission): Promise<boolean> {
 
 export async function submitToGoogleSheets(
   data: WaitlistSubmission
-): Promise<{ success: boolean; message?: string }> {
-  // 1. Always save locally first — zero data loss guarantee
-  await saveToLocalBackup(data);
+): Promise<{ success: boolean; status: number; message?: string }> {
+  const formUrl = (process.env.GOOGLE_FORM_URL || '').trim();
+  const savedLocalDev = await saveToLocalDevBackup(data);
 
-  // 2. Submit to Google Forms → rows appear in linked Google Sheet instantly
-  const sent = await submitToGoogleForms(data);
-
-  if (sent) {
-    return { success: true };
+  if (!formUrl) {
+    if (savedLocalDev) {
+      return { success: true, status: 200, message: 'Saved to local dev backup.' };
+    }
+    return {
+      success: false,
+      status: 503,
+      message: 'Waitlist service is temporarily unavailable.',
+    };
   }
 
-  // 3. Local backup already saved — still report success to user
-  console.log('[Waitlist] Google Forms failed, but local backup saved:', data.email);
-  return { success: true, message: 'Saved to local backup.' };
+  const sent = await submitToGoogleForms(formUrl, data);
+  if (sent) {
+    return { success: true, status: 200 };
+  }
+
+  if (savedLocalDev) {
+    return { success: true, status: 200, message: 'Saved to local dev backup.' };
+  }
+
+  return {
+    success: false,
+    status: 503,
+    message: 'Unable to record waitlist entry right now. Please try again.',
+  };
 }
