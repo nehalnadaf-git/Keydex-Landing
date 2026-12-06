@@ -13,8 +13,8 @@ const FAQS: FAQItem[] = [
   {
     question: 'How secure are my saved shortcuts, text, and files?',
     answer:
-      'Your saved text, numbers, photos, PDFs, and learned words stay encrypted strictly on your device using Android hardware-backed keys. Keydex has zero cloud storage and zero keystroke tracking.',
-    highlight: 'Encrypted On-Device Storage',
+      'Your saved text, numbers, photos, PDFs, and learned words stay securely stored strictly on your device using Android hardware-backed protection. Keydex has zero cloud storage and zero keystroke tracking.',
+    highlight: 'Secure On-Device Storage',
   },
   {
     question: 'Do I have to switch back to Gboard or Apple Keyboard for regular typing?',

@@ -122,10 +122,10 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     id: 'settings',
     title: 'Security',
-    tag: '100% On-Device Encrypted',
+    tag: '100% Secure & Private',
     icon: ShieldCheck,
-    heading: 'Offline Keyboard, Zero Telemetry',
-    desc: 'Keydex stores your saved text, numbers, and files encrypted on your phone—never uploaded to developer servers (network is used only for Play Billing verification).',
+    heading: 'Secure Keyboard. Zero Tracking.',
+    desc: 'Keydex stores your saved text, numbers, and files securely on your phone—never uploaded to developer servers (network is used only for Play Billing verification).',
     bulletPoints: [
       'Hardware-backed Android Keystore AES-256 encryption at rest',
       'Optional password-protected encrypted backups & system clipboard masking',
