@@ -13,12 +13,12 @@ import {
 const PILLARS = [
   {
     title: 'Text & Number Shortcuts',
-    desc: 'Store Aadhaar numbers, PAN IDs, bank IFSC, and addresses. Type your keyword to paste in one tap.',
+    desc: 'Save any text or number you repeat—addresses, quick replies, bank IFSCs, or Aadhaar IDs. Type a keyword to paste in one tap.',
     icon: FileText,
   },
   {
-    title: 'Zero-Gallery Photo Drop',
-    desc: 'Insert ID cards, driving licenses, and documents directly into chat in one tap. No gallery hunting.',
+    title: 'Zero-Gallery Photo & PDF Drop',
+    desc: 'Insert saved photos, document scans, or PDFs directly into chat in one tap. Zero gallery hunting.',
     icon: ImageIcon,
   },
   {

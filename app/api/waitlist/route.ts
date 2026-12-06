@@ -5,6 +5,9 @@ import { Redis } from '@upstash/redis';
 import { submitToGoogleSheets } from '@/lib/google-sheets';
 
 const MAX_BODY_BYTES = 2048;
+const MEMORY_WINDOW_MS = 10 * 60 * 1000;
+const MEMORY_MAX_REQUESTS = 5;
+const MEMORY_MAX_KEYS = 5000;
 
 const WaitlistSchema = z.object({
   email: z
@@ -19,6 +22,8 @@ const WaitlistSchema = z.object({
 });
 
 let cachedRatelimit: Ratelimit | null | undefined;
+let warnedMissingRedis = false;
+const memoryRateStore = new Map<string, number[]>();
 
 function getRatelimit(): Ratelimit | null {
   if (cachedRatelimit !== undefined) return cachedRatelimit;
@@ -26,6 +31,10 @@ function getRatelimit(): Ratelimit | null {
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) {
     cachedRatelimit = null;
+    if (process.env.NODE_ENV === 'production' && !warnedMissingRedis) {
+      warnedMissingRedis = true;
+      console.warn('[Waitlist] Upstash Redis not configured; using in-memory rate-limit fallback.');
+    }
     return null;
   }
   cachedRatelimit = new Ratelimit({
@@ -36,28 +45,62 @@ function getRatelimit(): Ratelimit | null {
   return cachedRatelimit;
 }
 
+function checkInMemoryRateLimit(key: string): boolean {
+  const now = Date.now();
+  const cutoff = now - MEMORY_WINDOW_MS;
+  const existing = (memoryRateStore.get(key) || []).filter((ts) => ts > cutoff);
+  if (existing.length >= MEMORY_MAX_REQUESTS) {
+    memoryRateStore.set(key, existing);
+    return false;
+  }
+  existing.push(now);
+  if (memoryRateStore.size >= MEMORY_MAX_KEYS && !memoryRateStore.has(key)) {
+    const oldestKey = memoryRateStore.keys().next().value;
+    if (oldestKey !== undefined) memoryRateStore.delete(oldestKey);
+  }
+  memoryRateStore.set(key, existing);
+  return true;
+}
+
+function getAllowedHostSet(request: NextRequest): { origins: Set<string>; hostnames: Set<string> } {
+  const configured = (process.env.ALLOWED_ORIGINS || 'https://keydex-landing.vercel.app')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+
+  const origins = new Set(configured);
+  const hostnames = new Set<string>([request.nextUrl.hostname.toLowerCase()]);
+  for (const item of configured) {
+    try {
+      hostnames.add(new URL(item).hostname.toLowerCase());
+    } catch {
+      // ignore invalid configured entry
+    }
+  }
+  return { origins, hostnames };
+}
+
 function isOriginAllowed(request: NextRequest): boolean {
   const origin = request.headers.get('origin');
-  if (!origin) {
-    // Allow same-origin requests without Origin header or server-to-server calls with explicit match check
-    return true;
-  }
-  try {
-    const parsedOrigin = new URL(origin);
-    const configured = (process.env.ALLOWED_ORIGINS || 'https://keydex-landing.vercel.app')
-      .split(',')
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean);
+  const referer = request.headers.get('referer');
+  const { origins, hostnames } = getAllowedHostSet(request);
 
-    if (configured.includes(origin.toLowerCase())) {
+  const candidateUrl = origin || referer;
+  if (!candidateUrl) {
+    return process.env.NODE_ENV !== 'production';
+  }
+
+  try {
+    const parsed = new URL(candidateUrl);
+    if (origin && origins.has(origin.toLowerCase())) {
       return true;
     }
-    if (parsedOrigin.hostname === request.nextUrl.hostname) {
+    if (hostnames.has(parsed.hostname.toLowerCase())) {
       return true;
     }
     if (
       process.env.NODE_ENV !== 'production' &&
-      (parsedOrigin.hostname === 'localhost' || parsedOrigin.hostname === '127.0.0.1')
+      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')
     ) {
       return true;
     }
@@ -65,6 +108,15 @@ function isOriginAllowed(request: NextRequest): boolean {
   } catch {
     return false;
   }
+}
+
+function resolveClientIp(request: NextRequest): string {
+  return (
+    request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'anonymous'
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -78,12 +130,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Request payload too large.' }, { status: 413 });
     }
 
+    const clientIp = resolveClientIp(request);
     const limiter = getRatelimit();
     if (limiter) {
-      const clientIp =
-        request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-        request.headers.get('x-real-ip') ||
-        'anonymous';
       const { success } = await limiter.limit(clientIp);
       if (!success) {
         return NextResponse.json(
@@ -91,6 +140,11 @@ export async function POST(request: NextRequest) {
           { status: 429 }
         );
       }
+    } else if (!checkInMemoryRateLimit(clientIp)) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please wait a few minutes and try again.' },
+        { status: 429 }
+      );
     }
 
     const rawText = await request.text();
@@ -132,7 +186,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, message: result.message });
   } catch (error) {
-    console.error('Waitlist API error:', error);
+    const code = error instanceof Error ? error.name : 'UnknownError';
+    console.error(`[Waitlist API error]: ${code}`);
     return NextResponse.json(
       { error: 'Unable to save to waitlist right now. Please try again.' },
       { status: 500 }

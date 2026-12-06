@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Terms of Use — Keydex',
-  description: 'Terms of Use for Keydex Keyboard & Shortcut Vault.',
+  description: 'Terms of Use for Keydex Universal Shortcut Keyboard.',
 };
 
 export default function TermsOfUsePage() {
@@ -38,7 +38,7 @@ export default function TermsOfUsePage() {
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
           <h2 className="text-lg font-bold text-shark">2. Free Tier &amp; Keydex Pro</h2>
           <p>
-            Keydex provides core typing, swipe-to-type, and up to 2 saved shortcuts for free. Keydex Pro unlocks unlimited shortcuts and advanced keyboard tools (Calculator, inline math/smart tools, Quick Wheel, Draw &amp; Signature, Product Catalog, and Business Billing/QR).
+            Keydex provides core typing, swipe-to-type, and up to 2 saved shortcuts for free. Keydex Pro unlocks unlimited shortcuts and advanced keyboard tools (Quick Contacts, Calculator, inline math/smart tools, Quick Wheel, Draw &amp; Signature, Product Catalog, and Business Billing/QR).
           </p>
         </section>
 
@@ -60,7 +60,7 @@ export default function TermsOfUsePage() {
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
           <h2 className="text-lg font-bold text-shark">4. Local Data Responsibility</h2>
           <p>
-            Keydex stores your vault shortcuts, images, PDFs, and business settings exclusively on your device with zero cloud sync. You are responsible for backing up important data via <strong>Settings → Backup &amp; Storage</strong> before resetting or replacing your device.
+            Keydex stores your saved shortcuts, images, PDFs, and business settings exclusively on your device with zero cloud sync. You are responsible for backing up important data via <strong>Settings → Backup &amp; Storage</strong> before resetting or replacing your device.
           </p>
         </section>
 

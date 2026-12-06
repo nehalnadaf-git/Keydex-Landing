@@ -60,7 +60,7 @@ export function FounderNote() {
 
                 <div className="flex items-center gap-2.5">
                   <a
-                    href="https://x.com/nehalnadaf"
+                    href="https://x.com/NadafNehal"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Nehal Nadaf on Twitter / X"
@@ -73,7 +73,7 @@ export function FounderNote() {
                   </a>
 
                   <a
-                    href="https://instagram.com/nehalnadaf"
+                    href="https://instagram.com/nehalnadaxf"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Nehal Nadaf on Instagram"

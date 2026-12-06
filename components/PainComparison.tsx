@@ -30,7 +30,7 @@ export function PainComparison() {
                 <div className="w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                   <X size={11} className="stroke-[3]" />
                 </div>
-                <span>Leave chat, open Notes, find the address or account number, copy, switch back, and paste.</span>
+                <span>Leave chat, open Notes, find the address, template, or number, copy, switch back, and paste.</span>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
@@ -65,7 +65,7 @@ export function PainComparison() {
                 <div className="w-5 h-5 rounded-full bg-shark text-white flex items-center justify-center shrink-0 mt-0.5">
                   <Check size={11} className="stroke-[3]" />
                 </div>
-                <span>Insert ID photos and payment QRs directly from the keyboard without opening your gallery.</span>
+                <span>Insert saved photos, QR codes, or PDFs directly from the keyboard without opening your gallery.</span>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-full bg-shark text-white flex items-center justify-center shrink-0 mt-0.5">

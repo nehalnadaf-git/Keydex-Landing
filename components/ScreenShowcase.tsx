@@ -31,11 +31,11 @@ interface ShowcaseSlide {
 const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     id: 'home',
-    title: 'Vault',
+    title: 'Shortcuts',
     tag: 'Home Dashboard',
     icon: Layers,
     heading: '4 High-Speed Command Hubs',
-    desc: 'Organize your shortcuts, contacts, and frequently used apps into simple action hubs—ready directly in your keyboard.',
+    desc: 'Organize your text snippets, numbers, photos, PDFs, links, and contacts into simple hubs—ready directly inside your keyboard.',
     bulletPoints: [
       'Quick Contacts: Direct triggers for WhatsApp, Telegram, and Instagram',
       'App Launchers: Open Blinkit, YouTube, or Spotify directly from typing',
@@ -109,8 +109,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     title: 'Clipboard',
     tag: 'Universal History',
     icon: Clipboard,
-    heading: 'Recent & Pinned Vault Drawer',
-    desc: 'Access your recent copied items, pin important notes, and tap smart chips to paste verification codes in one touch.',
+    heading: 'Recent & Pinned Clipboard',
+    desc: 'Access your recent copied items, pin important snippets, and tap smart chips to paste verification codes in one touch.',
     bulletPoints: [
       'Dedicated Recent and Pinned tabs for fast lookup',
       'One-tap pin to save critical addresses or links permanently',
@@ -122,14 +122,14 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     id: 'settings',
     title: 'Security',
-    tag: '100% Offline Vault',
+    tag: '100% On-Device Encrypted',
     icon: ShieldCheck,
-    heading: 'Private by Design, Zero Internet',
-    desc: 'Keydex has zero internet access. Your personal details, photos, and saved cards never leave your phone.',
+    heading: 'Offline Keyboard, Zero Telemetry',
+    desc: 'Keydex stores your saved text, numbers, and files encrypted on your phone—never uploaded to developer servers (network is used only for Play Billing verification).',
     bulletPoints: [
-      'Fingerprint, Face ID, and Master PIN protection',
-      'Satisfying typing vibrations and authentic mechanical sounds',
-      'Automatically pauses in password fields for complete privacy',
+      'Hardware-backed Android Keystore AES-256 encryption at rest',
+      'Optional password-protected encrypted backups & system clipboard masking',
+      'Automatically pauses learning in password and incognito fields',
     ],
     darkImg: '/screenshots/dark/Settings screen.webp',
     lightImg: '/screenshots/light/Settings screen.webp',

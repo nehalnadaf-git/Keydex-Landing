@@ -27,10 +27,10 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
           <h2 className="text-lg font-bold text-shark">1. On-Device Keyboard &amp; Zero Keystroke Logging</h2>
           <p>
-            Keydex is built as an offline-first keyboard and shortcut vault. Keydex does <strong>not</strong> collect, log, upload, sell, or transmit your keystrokes, typed messages, passwords, clipboard items, saved text shortcuts, photos, PDFs, signatures, contacts, or product catalog data to any developer server.
+            Keydex is built as an offline-first universal shortcut keyboard. Keydex does <strong>not</strong> collect, log, upload, sell, or transmit your keystrokes, typed messages, passwords, clipboard items, saved text shortcuts, photos, PDFs, signatures, contacts, or product catalog data to any developer server.
           </p>
           <p>
-            All vault items, learned typing words (local lexicon), clipboard history, and preferences remain strictly inside local sandboxed storage on your physical device.
+            All saved shortcuts, learned typing words (local lexicon), clipboard history, and preferences remain encrypted inside local sandboxed storage on your physical device.
           </p>
         </section>
 
@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
               <strong>Photos &amp; Files (Optional):</strong> Only accessed when you attach an image or PDF to a shortcut or product. Selected files are copied into local app storage on your phone.
             </li>
             <li>
-              <strong>Network Access (Billing Only):</strong> Used strictly by Google Play Billing and RevenueCat to verify your Pro subscription or Lifetime purchase status and restore purchases across installs. Zero keystroke or vault data is ever transmitted.
+              <strong>Network Access (Billing Only):</strong> Used strictly by Google Play Billing and RevenueCat to verify your Pro subscription or Lifetime purchase status and restore purchases across installs. Zero keystroke or shortcut data is ever transmitted.
             </li>
           </ul>
         </section>
@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
           <h2 className="text-lg font-bold text-shark">4. Data Deletion &amp; Control</h2>
           <p>
-            Because your vault lives exclusively on your device, you have total control. You can export a local backup JSON file, delete individual shortcuts anytime, or wipe all local data permanently using <strong>Settings → Erase All Data</strong> or by uninstalling the app.
+            Because your shortcuts and media live exclusively on your device, you have total control. You can export an encrypted local backup file, delete individual shortcuts anytime, or wipe all local data permanently using <strong>Settings → Erase All Data</strong> or by uninstalling the app.
           </p>
         </section>
 

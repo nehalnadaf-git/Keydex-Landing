@@ -11,10 +11,10 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: 'How secure is the personal data and document vault?',
+    question: 'How secure are my saved shortcuts, text, and files?',
     answer:
-      'Your shortcuts, files, and keystrokes are isolated strictly on your device. Keydex has zero cloud storage and zero keystroke tracking—what stays on your phone, stays on your phone.',
-    highlight: 'Offline Armored Vault',
+      'Your saved text, numbers, photos, PDFs, and learned words stay encrypted strictly on your device using Android hardware-backed keys. Keydex has zero cloud storage and zero keystroke tracking.',
+    highlight: 'Encrypted On-Device Storage',
   },
   {
     question: 'Do I have to switch back to Gboard or Apple Keyboard for regular typing?',

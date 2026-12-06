@@ -52,10 +52,27 @@ async function saveToLocalDevBackup(data: WaitlistSubmission): Promise<boolean> 
   }
 }
 
+function isValidGoogleFormUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'docs.google.com' &&
+      parsed.pathname.startsWith('/forms/')
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function submitToGoogleForms(
   formUrl: string,
   data: WaitlistSubmission
 ): Promise<boolean> {
+  if (!isValidGoogleFormUrl(formUrl)) {
+    console.warn('[Google Forms] Rejected invalid upstream endpoint.');
+    return false;
+  }
   try {
     const platformLabel = data.platform === 'ios' ? 'iOS' : 'Android';
 
@@ -70,6 +87,7 @@ async function submitToGoogleForms(
       },
       body: body.toString(),
       redirect: 'follow',
+      signal: AbortSignal.timeout(5000),
     });
 
     if (response.ok || response.status === 0) {
@@ -79,7 +97,8 @@ async function submitToGoogleForms(
     console.warn('[Google Forms] Unexpected status:', response.status);
     return false;
   } catch (error) {
-    console.error('[Google Forms Submission Error]:', error);
+    const errName = error instanceof Error ? error.name : 'UnknownError';
+    console.error(`[Google Forms Submission Error]: ${errName}`);
     return false;
   }
 }
