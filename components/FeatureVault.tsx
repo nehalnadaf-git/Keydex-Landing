@@ -17,28 +17,28 @@ const PILLARS = [
     icon: FileText,
   },
   {
-    title: 'Zero-Gallery Photo & PDF Drop',
-    desc: 'Insert saved photos, document scans, or PDFs directly into chat in one tap. Zero gallery hunting.',
+    title: 'Zero-Gallery Photo, PDF & Draw',
+    desc: 'Insert saved photos, document scans, PDFs, or handwritten signatures and sketches directly into chat in one tap.',
     icon: ImageIcon,
   },
   {
     title: 'Cross-App Teleporting',
-    desc: 'Jump directly to Instagram or Telegram chats, and launch apps like Blinkit right from the typing bar.',
+    desc: 'Jump directly into WhatsApp, Instagram, or Telegram chats from the typing bar, and auto-clean tracking tags from copied links.',
     icon: MessageCircle,
   },
   {
-    title: 'Dynamic QR Code Builder',
-    desc: 'Type "bill 1500" to generate a live UPI payment QR image. Build itemized orders with the in-keyboard cart.',
+    title: 'Dynamic QR & Global Billing',
+    desc: 'Type "bill 1500" to send itemized receipts, PayPal/Venmo/Cash App/Revolut/UPI links, and live payment QR images from your cart.',
     icon: QrCode,
   },
   {
     title: 'Spacebar Quick Wheel',
-    desc: 'Hold spacebar for 200ms to open a radial dial overlay. Slide across tools and release to launch.',
+    desc: 'Hold spacebar for 200ms to open a radial dial overlay. Slide across shortcuts, contacts, Draw pad, and tools to launch.',
     icon: Compass,
   },
   {
-    title: 'In-Keyboard Calculator',
-    desc: 'Compute totals and split group expenses inside your chat. Insert live results without leaving WhatsApp.',
+    title: 'In-Keyboard Calculator & Math',
+    desc: 'Compute totals, convert units, and split group bills inside any chat. Insert live results in one tap without switching apps.',
     icon: Calculator,
   },
 ];

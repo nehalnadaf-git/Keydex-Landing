@@ -34,12 +34,12 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     title: 'Shortcuts',
     tag: 'Home Dashboard',
     icon: Layers,
-    heading: '4 High-Speed Command Hubs',
-    desc: 'Organize your text snippets, numbers, photos, PDFs, links, and contacts into simple hubs—ready directly inside your keyboard.',
+    heading: '2 Command Hubs & Instant Search',
+    desc: 'Organize your text snippets, numbers, photos, PDFs, links, and contacts into clean hubs—ready directly inside your keyboard.',
     bulletPoints: [
-      'Quick Contacts: Direct triggers for WhatsApp, Telegram, and Instagram',
-      'App Launchers: Open Blinkit, YouTube, or Spotify directly from typing',
-      'Speed Dial: 1-tap call shortcuts for your closest contacts',
+      'Quick Contacts Hub: Direct triggers for WhatsApp, Telegram, and Instagram DMs',
+      'Product Catalog Hub: Manage items, prices, and photos for instant checkout',
+      'Smart Filters & Search: Find text, IDs, payment QRs, and PDFs in one tap',
     ],
     darkImg: '/screenshots/dark/Home Screen.webp',
     lightImg: '/screenshots/light/Home Screen.webp',
@@ -50,11 +50,11 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     tag: 'Typing Surface',
     icon: Smartphone,
     heading: 'A Keyboard You Actually Enjoy Typing On',
-    desc: 'Beautiful tactile keycaps, satisfying click sounds, and a permanent number row—designed so every keystroke feels exactly right.',
+    desc: 'Clean flat keycaps, Glide Swipe-to-Type, tactile haptics, and optional click sounds—designed so every keystroke feels effortless.',
     bulletPoints: [
-      'Dedicated Number Row (1 to 0) permanently above keys',
-      'Instant Suggestion Bar showing real values and photo previews',
-      'Spacebar Trackpad to glide your cursor precisely between letters',
+      'Swipe-to-Type & Quick Digits: Smooth glide typing plus long-press 1–0 keys or optional Number Row',
+      'Instant Suggestion Bar showing real values, photo & PDF page-1 previews',
+      'Spacebar Trackpad & Draw Pad: Glide your cursor or sketch signatures straight into chat',
     ],
     darkImg: '/screenshots/dark/Keyboard.webp',
     lightImg: '/screenshots/light/keyboard.webp',
@@ -238,7 +238,7 @@ export function ScreenShowcase() {
             <div className="pt-4 flex flex-wrap items-center gap-3 text-[12px] text-slate-500 font-medium">
               <span>100% On-Device</span>
               <span>·</span>
-              <span>Zero Internet Access</span>
+              <span>Zero Keystroke Tracking</span>
               <span>·</span>
               <span>Zero App Switching</span>
             </div>
