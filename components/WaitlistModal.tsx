@@ -139,8 +139,16 @@ export function WaitlistModal({
                 )}
               </button>
 
-              <p className="text-[12px] text-slate-400 text-center pt-0.5">
-                No spam. Unsubscribe at any time.
+              <p className="text-[11.5px] text-slate-400 text-center leading-relaxed pt-0.5">
+                By joining, you consent to store your email (plus rate-limit metadata via Upstash Redis and Google Forms) solely for early-access invites. Request deletion anytime at{' '}
+                <a href="mailto:nehalnadaff@gmail.com" className="text-slate-500 underline hover:text-shark">
+                  nehalnadaff@gmail.com
+                </a>
+                . See our{' '}
+                <a href="/privacy" className="text-slate-500 underline hover:text-shark">
+                  Privacy Policy
+                </a>
+                .
               </p>
             </form>
           </div>

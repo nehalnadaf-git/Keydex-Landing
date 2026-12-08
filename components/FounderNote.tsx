@@ -46,7 +46,7 @@ export function FounderNote() {
                   Smartphones forced us into this exhausting loop of app switching. So I built Keydex with one uncompromising goal: <strong>Never switch apps again.</strong>
                 </p>
                 <p>
-                  My personal promise: Keydex will always remain 100% offline, zero-tracking, and built purely for your speed.
+                  My personal promise: Keydex will always keep your keystrokes and vault private on your device, with zero keystroke tracking and zero cloud vault servers.
                 </p>
               </div>
 

@@ -13,8 +13,8 @@ const FAQS: FAQItem[] = [
   {
     question: 'How secure are my saved shortcuts, text, and files?',
     answer:
-      'Your saved text, numbers, photos, PDFs, and learned words stay securely stored strictly on your device using Android hardware-backed protection. Keydex has zero cloud storage and zero keystroke tracking.',
-    highlight: 'Secure On-Device Storage',
+      'Your text shortcuts and clipboard history are AES-GCM encrypted via Android Keystore, and your saved photos, PDFs, and learned words remain inside local app-private sandbox storage. Keydex has zero cloud vault sync and zero keystroke tracking; network access is used solely by Google Play Billing / RevenueCat to verify optional Pro purchases.',
+    highlight: 'Local-First On-Device Storage',
   },
   {
     question: 'Do I have to switch back to Gboard or Apple Keyboard for regular typing?',

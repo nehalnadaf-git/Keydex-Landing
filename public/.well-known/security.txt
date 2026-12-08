@@ -1,3 +1,4 @@
+Contact: mailto:nehalnadaff@gmail.com
 Contact: https://x.com/NadafNehal
 Preferred-Languages: en
 Canonical: https://keydex-landing.vercel.app/.well-known/security.txt

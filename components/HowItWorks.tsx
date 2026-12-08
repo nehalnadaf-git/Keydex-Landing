@@ -6,7 +6,7 @@ import { ShieldCheck, Zap, Send } from 'lucide-react';
 const STEPS = [
   {
     title: 'Save Once',
-    desc: 'Store your frequently used text, numbers, addresses, links, photos, and IDs once in Keydex\u2019s encrypted on-device storage.',
+    desc: 'Store your frequently used text, numbers, addresses, links, photos, and IDs once in Keydex\u2019s private on-device storage.',
     icon: ShieldCheck,
   },
   {

@@ -3,71 +3,96 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Terms of Use — Keydex',
-  description: 'Terms of Use for Keydex Universal Shortcut Keyboard.',
+  description: 'Terms of Use, billing terms, financial disclaimers, and legal disclosures for Keydex.',
 };
 
 export default function TermsOfUsePage() {
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-shark py-16 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-xs space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-6">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-6 gap-4 flex-wrap">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">Keydex Legal</p>
             <h1 className="text-3xl font-bold tracking-tight mt-1">Terms of Use</h1>
-            <p className="text-sm text-slate-500 mt-1">Effective Date: December 2026</p>
+            <p className="text-sm text-slate-500 mt-1">Last Updated: December 8, 2026</p>
           </div>
-          <Link
-            href="/"
-            className="text-sm font-semibold text-accent hover:underline"
-          >
+          <Link href="/" className="text-sm font-semibold text-accent hover:underline">
             Back to Home
           </Link>
         </div>
 
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
-          <h2 className="text-lg font-bold text-shark">1. Acceptance of Terms</h2>
+          <h2 className="text-lg font-bold text-shark">1. Acceptance &amp; Eligibility</h2>
           <p>
-            By downloading or using Keydex, you agree to these Terms of Use and our{' '}
+            By downloading, installing, or using Keydex or joining the waitlist, you agree to these Terms of Use and our{' '}
             <Link href="/privacy" className="text-accent hover:underline">
               Privacy Policy
             </Link>
-            .
+            . You represent that you have legal capacity (or verifiable parental/guardian consent if under 18) to accept these terms.
           </p>
         </section>
 
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
-          <h2 className="text-lg font-bold text-shark">2. Free Tier &amp; Keydex Pro</h2>
+          <h2 className="text-lg font-bold text-shark">2. Free Plan &amp; Keydex Pro</h2>
           <p>
-            Keydex provides core typing, swipe-to-type, and up to 2 saved shortcuts for free. Keydex Pro unlocks unlimited shortcuts and advanced keyboard tools (Quick Contacts, Calculator, inline math/smart tools, Quick Wheel, Draw &amp; Signature, Product Catalog, and Business Billing/QR).
+            Keydex provides core keyboard typing, gesture typing, and up to 2 saved shortcuts for free. Keydex Pro unlocks unlimited shortcuts and advanced keyboard tools (Quick Contacts, Calculator &amp; inline smart tools, Quick Wheel, Draw &amp; Signature, Product Catalog, and Business Billing &amp; QR formatting).
           </p>
         </section>
 
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
-          <h2 className="text-lg font-bold text-shark">3. Subscriptions, Free Trials &amp; Lifetime</h2>
+          <h2 className="text-lg font-bold text-shark">3. Subscriptions, Free Trials &amp; Refunds</h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              <strong>Monthly Subscription:</strong> Automatically renews each billing cycle through Google Play unless cancelled before the end of the free trial or current billing period in your Google Play Subscriptions settings.
+              <strong>Monthly Auto-Renewing Plan:</strong> Includes any introductory free trial shown in the purchase flow, then automatically renews monthly via Google Play unless cancelled before the renewal date in your <strong>Google Play Subscriptions</strong> settings.
             </li>
             <li>
-              <strong>Lifetime Pass:</strong> A one-time non-consumable purchase tied to your Google Play account with no recurring charges.
+              <strong>Lifetime Pass:</strong> One-time non-consumable purchase tied to your Google Play account with no recurring charges.
             </li>
             <li>
-              <strong>Refunds:</strong> All payments and refund requests are handled directly by Google Play under Google Play&apos;s refund policies.
+              <strong>Refunds &amp; Management:</strong> Payments, cancellations, and refund requests are handled directly under Google Play&apos;s billing policies.
             </li>
           </ul>
         </section>
 
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
-          <h2 className="text-lg font-bold text-shark">4. Local Data Responsibility</h2>
+          <h2 className="text-lg font-bold text-shark">4. Financial Links, UPI QRs &amp; Tax Disclaimers</h2>
           <p>
-            Keydex stores your saved shortcuts, images, PDFs, and business settings exclusively on your device with zero cloud sync. You are responsible for backing up important data via <strong>Settings → Backup &amp; Storage</strong> before resetting or replacing your device.
+            Keydex&apos;s Business Billing tools strictly format text summaries, payment links, and QR codes on your device using information you provide. <strong>Keydex does not process funds, verify settlement, hold escrow, or act as a bank, Payment Aggregator, or UPI Payment Service Provider.</strong>
+          </p>
+          <p>
+            Receipt templates (such as &ldquo;Order Bill&rdquo; or &ldquo;Invoice&rdquo; style summaries) are informal convenience messages and <strong>do not constitute a statutory GST tax invoice</strong>. Users and merchants are solely responsible for verifying payment amounts, VPA/handle accuracy, and complying with applicable tax or invoicing laws.
           </p>
         </section>
 
         <section className="space-y-2 text-sm leading-relaxed text-slate-700">
-          <h2 className="text-lg font-bold text-shark">5. Contact</h2>
+          <h2 className="text-lg font-bold text-shark">5. Third-Party Non-Affiliation</h2>
           <p>
-            For support or questions, contact Nehal Nadaf on X (<a href="https://x.com/NadafNehal" className="text-accent hover:underline" target="_blank" rel="noreferrer">@NadafNehal</a>) or Instagram (<a href="https://instagram.com/nehalnadaxf" className="text-accent hover:underline" target="_blank" rel="noreferrer">@nehalnadaxf</a>).
+            Keydex is an independent utility developed by Nehal Nadaf. Keydex is <strong>not</strong> affiliated with, endorsed by, sponsored by, or partnered with Google LLC, Apple Inc., Meta Platforms Inc. (WhatsApp, Instagram), Telegram, NPCI (UPI), PayPal, Venmo, Cash App, or Revolut. All third-party product names belong to their respective owners and are referenced solely to describe deep-link compatibility.
+          </p>
+        </section>
+
+        <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+          <h2 className="text-lg font-bold text-shark">6. Local Data Responsibility &amp; Acceptable Use</h2>
+          <p>
+            Keydex stores your shortcuts, media, and settings exclusively on your device with no cloud sync. You are solely responsible for content you store or share and for keeping encrypted backups via <strong>Settings → Backup &amp; Storage</strong>.
+          </p>
+        </section>
+
+        <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+          <h2 className="text-lg font-bold text-shark">7. Warranty Disclaimer, Liability &amp; Governing Law</h2>
+          <p>
+            To the maximum extent permitted by applicable law, Keydex is provided &ldquo;as is&rdquo; without warranties of uninterrupted availability, except where statutory consumer protection rights cannot legally be waived. These Terms are governed by the laws of <strong>India</strong>, with jurisdiction in <strong>Karnataka, India</strong>, subject to mandatory consumer protections in your country of residence.
+          </p>
+        </section>
+
+        <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+          <h2 className="text-lg font-bold text-shark">8. Support &amp; Grievance Contact</h2>
+          <p>
+            For legal, privacy, refund guidance, or technical support, contact <strong>Nehal Nadaf</strong> at{' '}
+            <a href="mailto:nehalnadaff@gmail.com" className="text-accent hover:underline">
+              nehalnadaff@gmail.com
+            </a>{' '}
+            (acknowledged within 48 hours, resolved within 1 month).
           </p>
         </section>
       </div>

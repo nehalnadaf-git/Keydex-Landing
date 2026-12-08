@@ -1,10 +1,22 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
+
+const inter = localFont({
+  src: [
+    { path: './fonts/Inter_400Regular.ttf', weight: '400', style: 'normal' },
+    { path: './fonts/Inter_500Medium.ttf', weight: '500', style: 'normal' },
+    { path: './fonts/Inter_600SemiBold.ttf', weight: '600', style: 'normal' },
+    { path: './fonts/Inter_700Bold.ttf', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
   description:
-    'Keydex is a private, 100% offline keyboard designed for speed. Instant shortcuts for text, saved snippets, photos, PDFs, contacts, and billing directly where you type.',
+    'Keydex is a private, local-first shortcut keyboard designed for speed. Instant shortcuts for text, saved snippets, photos, PDFs, contacts, and billing directly where you type.',
   metadataBase: new URL('https://keydex-landing.vercel.app'),
   applicationName: 'Keydex',
   authors: [{ name: 'Nehal Nadaf', url: 'https://keydex-landing.vercel.app' }],
@@ -36,7 +48,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
-    description: 'Instant shortcuts for text, photos, PDFs, contacts, and billing directly where you type. 100% offline.',
+    description: 'Instant shortcuts for text, photos, PDFs, contacts, and billing directly where you type. Local-first privacy, zero keystroke tracking.',
     url: 'https://keydex-landing.vercel.app',
     siteName: 'Keydex',
     locale: 'en_US',
@@ -54,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
-    description: 'Instant shortcuts for text, photos, PDFs, contacts, and billing directly where you type. 100% offline.',
+    description: 'Instant shortcuts for text, photos, PDFs, contacts, and billing directly where you type. Local-first privacy, zero keystroke tracking.',
     images: ['/og-image.jpg'],
   },
 };
@@ -73,14 +85,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-[#F8FAFC]" suppressHydrationWarning>
+    <html lang="en" className={`bg-[#F8FAFC] ${inter.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen text-shark antialiased selection:bg-accent/20 selection:text-accent font-sans">

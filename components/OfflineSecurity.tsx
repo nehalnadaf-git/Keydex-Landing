@@ -14,17 +14,16 @@ export function OfflineSecurity() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 text-shark border border-slate-200 text-[11px] font-semibold uppercase tracking-wider mb-5">
             <Shield size={13} />
-            <span>100% Private & Offline</span>
+            <span>Local-First &amp; Private</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-shark leading-tight">
-            100% Offline. <br />
-            Zero Data Leaves Your Phone.
+            Zero Keystroke Tracking. <br />
+            Your Vault Stays on Your Phone.
           </h2>
 
           <p className="mt-4 text-base sm:text-lg text-shark-muted tracking-body max-w-2xl mx-auto">
-            Third-party keyboards often compromise your keystrokes. Keydex is built with one ironclad guarantee:
-            we physically cannot see, collect, or store your data.
+            Third-party keyboards often monitor your typing. Keydex is architected so we never log, sync, or store your keystrokes or vault items — network access is used solely by Google Play Billing / RevenueCat for optional Pro purchases.
           </p>
 
           {/* 3 Core Security Pillars */}
@@ -35,7 +34,7 @@ export function OfflineSecurity() {
               </div>
               <h4 className="font-bold text-shark text-[15px] tracking-tight">Zero Keystroke Tracking</h4>
               <p className="text-[13px] text-shark-muted tracking-body leading-relaxed">
-                Your typing, passwords, and clipboard stay offline. No keystroke logs, no analytics, and no remote vault servers—ever.
+                Your typing, passwords, and clipboard stay on-device. No keystroke logs, no ad SDKs, and no remote vault servers—ever.
               </p>
             </div>
 
@@ -45,7 +44,7 @@ export function OfflineSecurity() {
               </div>
               <h4 className="font-bold text-shark text-[15px] tracking-tight">On-Device Storage</h4>
               <p className="text-[13px] text-shark-muted tracking-body leading-relaxed">
-                Your shortcuts, photos, cards, and notes stay safely on your phone. Nothing is ever sent to the cloud.
+                Text shortcuts and clipboard history use AES-GCM encryption; saved photos and PDFs stay inside your phone&apos;s private app sandbox with zero cloud sync.
               </p>
             </div>
 
