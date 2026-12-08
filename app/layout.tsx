@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 const inter = localFont({
   src: [
@@ -12,6 +13,8 @@ const inter = localFont({
   variable: '--font-inter',
   display: 'swap',
 });
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('keydex-theme');var r=document.documentElement;if(t==='light'){r.classList.remove('dark');r.classList.add('light');r.style.colorScheme='light';}else{r.classList.remove('light');r.classList.add('dark');r.style.colorScheme='dark';}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
   ],
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
     title: 'Keydex',
   },
   icons: {
@@ -55,7 +58,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-dark.jpg',
         width: 1200,
         height: 630,
         alt: 'Keydex — never switch apps again',
@@ -67,12 +70,12 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
     description: 'Instant shortcuts for text, photos, PDFs, contacts, and billing directly where you type. Local-first privacy, zero keystroke tracking.',
-    images: ['/og-image.jpg'],
+    images: ['/og-dark.jpg'],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
+  themeColor: '#000000',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -85,12 +88,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`bg-[#F8FAFC] ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable}`} suppressHydrationWarning>
       <head>
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen text-shark antialiased selection:bg-accent/20 selection:text-accent font-sans">
-        {children}
+      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-accent/25 selection:text-accent font-sans">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

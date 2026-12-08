@@ -28,7 +28,7 @@ export default function LandingPage() {
   const closeWaitlist = () => setIsWaitlistOpen(false);
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC]">
+    <main className="min-h-screen bg-canvas text-ink">
       {/* 1. Sticky Navigation */}
       <Navigation onOpenWaitlist={openWaitlist} />
 

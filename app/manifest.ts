@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Never switch apps again. Instant shortcuts for text, photos, PDFs, contacts, and billing.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFFFF',
-    theme_color: '#007AFF',
+    background_color: '#000000',
+    theme_color: '#0A84FF',
     icons: [
       {
         src: '/icons/android-chrome-192x192.png',
@@ -28,4 +28,3 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
-

@@ -2,86 +2,226 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+html.dark {
+  color-scheme: dark;
+  --kd-canvas: #000000;
+  --kd-band: #08080A;
+  --kd-surface: #1C1C1E;
+  --kd-surface-2: #2C2C2E;
+  --kd-surface-recessed: #121214;
+  --kd-ink: #FFFFFF;
+  --kd-ink-secondary: #8E8E93;
+  --kd-ink-muted: #636366;
+  --kd-accent: #0A84FF;
+  --kd-accent-soft: rgba(10, 132, 255, 0.16);
+  --kd-accent-text: #5AC8FA;
+  --kd-border: rgba(255, 255, 255, 0.08);
+  --kd-border-card: rgba(255, 255, 255, 0.11);
+  --kd-success: #30D158;
+  --kd-success-bg: rgba(48, 209, 88, 0.14);
+  --kd-success-border: rgba(48, 209, 88, 0.28);
+  --kd-error: #FF453A;
+  --kd-error-bg: rgba(255, 69, 58, 0.14);
+  --kd-error-border: rgba(255, 69, 58, 0.28);
+}
+
+html.light {
+  color-scheme: light;
+  --kd-canvas: #F5F5F7;
+  --kd-band: #FFFFFF;
+  --kd-surface: #FFFFFF;
+  --kd-surface-2: #F2F2F7;
+  --kd-surface-recessed: #F8FAFC;
+  --kd-ink: #1D1D1F;
+  --kd-ink-secondary: #6E6E73;
+  --kd-ink-muted: #8E8E93;
+  --kd-accent: #007AFF;
+  --kd-accent-soft: rgba(0, 122, 255, 0.10);
+  --kd-accent-text: #007AFF;
+  --kd-border: rgba(60, 60, 67, 0.09);
+  --kd-border-card: rgba(0, 0, 0, 0.07);
+  --kd-success: #34C759;
+  --kd-success-bg: rgba(52, 199, 89, 0.12);
+  --kd-success-border: rgba(52, 199, 89, 0.26);
+  --kd-error: #FF3B30;
+  --kd-error-bg: rgba(255, 59, 48, 0.10);
+  --kd-error-border: rgba(255, 59, 48, 0.24);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #F8FAFC;
-  color: #1D1D1F;
+  background-color: var(--kd-canvas);
+  color: var(--kd-ink);
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* ══════════════════════════════════════════════════════════════
    UNIVERSAL DESIGN SYSTEM — TEXT TIGHTENING RULES (INTER)
    ══════════════════════════════════════════════════════════════ */
 
-/* Hero & Large Display Headlines: Heavily tightened */
 .tracking-hero {
   letter-spacing: -0.04em;
 }
 
-/* Section Titles (22pt / 28px): Tightened (-0.7px) */
 .tracking-title {
   letter-spacing: -0.03em;
 }
 
-/* Section Headers & H3 (17-19pt): Subtle tracking */
 .tracking-heading {
   letter-spacing: -0.01em;
 }
 
-/* Body Copy (15pt): Opened slightly (+0.2px) for effortless mobile reading */
 .tracking-body {
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
 }
 
-/* Buttons & Navigation Pills: Tightened (-0.1px) to prevent pill overflow */
 .tracking-pill {
   letter-spacing: -0.01em;
 }
 
-/* Tabular Numerals for Prices, Timestamps & Math */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" on;
 }
 
 /* ══════════════════════════════════════════════════════════════
-   KEYDEX 3D NEUMORPHIC KEYCAPS & PORCELAIN CARDS
+   KEYDEX SATIN DESIGN SYSTEM (1:1 WITH MOBILE APP)
+   Two-stop 135deg gradients + 1px inner specular rims
    ══════════════════════════════════════════════════════════════ */
 
-.keydex-keycap {
-  background: #FFFFFF;
-  border-radius: 6px;
-  box-shadow: 0 3.5px 0 #BAC3D0, 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-  transition: all 0.08s ease;
-  user-select: none;
+@layer components {
+  .satin-primary {
+    background: linear-gradient(135deg, #4DA3FF 0%, #0A66D6 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    color: #FFFFFF;
+  }
+
+  .satin-primary:hover {
+    background: linear-gradient(135deg, #5CADFF 0%, #1070E2 100%);
+  }
+
+  .satin-surface {
+    background: linear-gradient(135deg, #29292D 0%, #1C1C1E 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+
+  .satin-surface:hover {
+    background: linear-gradient(135deg, #323237 0%, #232326 100%);
+  }
+
+  html.light .satin-surface {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFEFF4 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    color: #1D1D1F;
+  }
+
+  html.light .satin-surface:hover {
+    background: linear-gradient(135deg, #FFFFFF 0%, #E6E6EE 100%);
+  }
+
+  .satin-secondary {
+    background: linear-gradient(135deg, #36363A 0%, #262629 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  html.light .satin-secondary {
+    background: linear-gradient(135deg, #ECECF0 0%, #DEDEE4 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+
+  .satin-accent-pill {
+    background: linear-gradient(135deg, #FFFFFF 0%, #E5E5EA 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.10);
+    color: #000000;
+  }
+
+  .satin-accent-pill:hover {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F2F2F7 100%);
+  }
+
+  html.light .satin-accent-pill {
+    background: linear-gradient(135deg, #2C2C2E 0%, #141416 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    color: #FFFFFF;
+  }
+
+  html.light .satin-accent-pill:hover {
+    background: linear-gradient(135deg, #38383C 0%, #1C1C1E 100%);
+  }
+
+  .satin-bento {
+    background: linear-gradient(135deg, #252529 0%, #19191B 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  html.light .satin-bento {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F2F2F7 100%);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.06);
+  }
+
+  .satin-bento-interactive {
+    background: linear-gradient(135deg, #252529 0%, #19191B 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .satin-bento-interactive:hover {
+    background: linear-gradient(135deg, #2C2C32 0%, #1D1D20 100%);
+    border-color: rgba(255, 255, 255, 0.20);
+  }
+
+  html.light .satin-bento-interactive {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F2F2F7 100%);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.05);
+  }
+
+  html.light .satin-bento-interactive:hover {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EAEAF2 100%);
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+
+  .satin-bento-accent {
+    background: linear-gradient(135deg, #19283B 0%, #0F1824 100%);
+    border: 1px solid rgba(10, 132, 255, 0.30);
+  }
+
+  html.light .satin-bento-accent {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EAF3FF 100%);
+    border: 1px solid rgba(0, 122, 255, 0.22);
+    box-shadow: 0 16px 36px -14px rgba(0, 122, 255, 0.12);
+  }
+
+  .satin-text-shadow {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  }
 }
 
-.keydex-keycap:active {
-  transform: translateY(2.5px);
-  box-shadow: 0 1px 0 #BAC3D0, 0 1px 2px rgba(0, 0, 0, 0.1);
+/* Atmospheric Cobalt Hero Backdrop (Matching OnboardingBackdrop.tsx) */
+.satin-hero-glow {
+  background-color: var(--kd-canvas);
+  background-image:
+    radial-gradient(82% 52% at 50% -6%, rgba(24, 79, 245, 0.28) 0%, rgba(10, 132, 255, 0.12) 38%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(50% 40% at 85% 15%, rgba(118, 188, 255, 0.09) 0%, rgba(0, 0, 0, 0) 70%);
 }
 
-.keydex-keycap-dark {
-  background: #2C2C2E;
-  border-radius: 6px;
-  box-shadow: 0 3.5px 0 #1C1C1E, 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-}
-
-.keydex-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 20px 40px -15px rgba(0, 122, 255, 0.06), 0 0 1px rgba(0, 0, 0, 0.04);
-}
-
-/* Ethereal Sky-Blue Ambient Glows */
-.ambient-glow {
-  background: radial-gradient(circle at 50% 30%, rgba(0, 122, 255, 0.09) 0%, rgba(248, 250, 252, 0) 70%);
-}
-
-.ambient-glow-pill {
-  background: radial-gradient(circle at 50% 50%, rgba(0, 122, 255, 0.12) 0%, rgba(255, 255, 255, 0) 80%);
+html.light .satin-hero-glow {
+  background-color: var(--kd-canvas);
+  background-image:
+    radial-gradient(82% 52% at 50% -6%, rgba(0, 122, 255, 0.12) 0%, rgba(125, 194, 255, 0.08) 40%, rgba(245, 245, 247, 0) 74%),
+    radial-gradient(50% 40% at 85% 15%, rgba(58, 136, 250, 0.06) 0%, rgba(245, 245, 247, 0) 70%);
 }
 
 /* Floating Animation */
@@ -119,4 +259,3 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-

@@ -1,52 +1,83 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
+import { Menu, X, Moon, Sun, ArrowUpRight } from 'lucide-react';
+import { useLandingTheme } from './ThemeProvider';
 
 interface NavigationProps {
-  onOpenWaitlist: (platform?: 'ios' | 'android') => void;
+  onOpenWaitlist?: (platform?: 'ios' | 'android') => void;
 }
 
 export function Navigation({ onOpenWaitlist }: NavigationProps) {
+  const { isDark, toggleTheme, mounted } = useLandingTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const desktopMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on resize to desktop
+  // Close desktop popover on outside click or Escape
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setMobileMenuOpen(false);
+    if (!menuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
       }
     };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        window.innerWidth >= 768 &&
+        desktopMenuRef.current &&
+        !desktopMenuRef.current.contains(e.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuOpen]);
+
+  const effectiveDark = mounted ? isDark : true;
+  const badgeSrc = effectiveDark ? '/kd-badge-dark.webp' : '/kd-badge-light.webp';
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-xs ${scrolled ? 'py-3 bg-white/90 shadow-sm' : 'py-3.5 sm:py-4'
-          }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 backdrop-blur-xl border-b border-line ${
+          effectiveDark
+            ? scrolled
+              ? 'bg-black/90 py-3'
+              : 'bg-black/75 py-3.5 sm:py-4'
+            : scrolled
+              ? 'bg-white/90 py-3 shadow-xs'
+              : 'bg-white/75 py-3.5 sm:py-4'
+        }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Brand Logo */}
-          <a
-            href="#"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 group"
+          <Link
+            href="/"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center gap-2.5 group"
           >
             <div className="w-8 h-8 relative flex items-center justify-center">
               <Image
-                src="/kd-badge-light.webp"
+                src={badgeSrc}
                 alt="Keydex Logo"
                 width={32}
                 height={32}
@@ -54,107 +85,225 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
                 priority
               />
             </div>
-            <span className="font-bold text-xl tracking-title text-shark">Keydex</span>
-          </a>
+            <span className="font-bold text-xl tracking-title text-ink">Keydex</span>
+          </Link>
 
           {/* Center Desktop Links */}
-          <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium tracking-body text-shark-muted">
-            <a href="#how-it-works" className="hover:text-shark transition-colors">
+          <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium tracking-body text-ink-secondary">
+            <Link href="/#how-it-works" className="hover:text-ink transition-colors">
               How It Works
-            </a>
-            <a href="#features" className="hover:text-shark transition-colors">
+            </Link>
+            <Link href="/#features" className="hover:text-ink transition-colors">
               Features
-            </a>
-            <a href="#showcase" className="hover:text-shark transition-colors">
+            </Link>
+            <Link href="/#showcase" className="hover:text-ink transition-colors">
               Screens
-            </a>
-            <a href="#security" className="hover:text-shark transition-colors">
+            </Link>
+            <Link href="/#security" className="hover:text-ink transition-colors">
               Privacy
-            </a>
-            <a href="#faq" className="hover:text-shark transition-colors">
+            </Link>
+            <Link href="/#faq" className="hover:text-ink transition-colors">
               FAQ
-            </a>
+            </Link>
           </nav>
 
-          {/* Right CTA Button (Desktop Only) */}
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={() => onOpenWaitlist()}
-              className="px-5 py-2 rounded-full bg-shark hover:bg-black text-white text-[13px] font-semibold tracking-pill shadow-xs transition-all transform active:scale-95"
-            >
-              Download
-            </button>
-          </div>
+          {/* Right Controls: Download CTA + Universal Home Hamburger */}
+          <div className="flex items-center gap-2.5" ref={desktopMenuRef}>
+            {onOpenWaitlist ? (
+              <button
+                onClick={() => onOpenWaitlist()}
+                className="hidden md:inline-flex items-center justify-center px-5 py-2 rounded-full satin-accent-pill text-[13px] font-semibold tracking-pill transition-all transform active:scale-95"
+              >
+                Download
+              </button>
+            ) : (
+              <Link
+                href="/"
+                className="hidden md:inline-flex items-center justify-center px-5 py-2 rounded-full satin-accent-pill text-[13px] font-semibold tracking-pill transition-all transform active:scale-95"
+              >
+                Get Keydex
+              </Link>
+            )}
 
-          {/* Minimalist Mobile Hamburger Toggle (No background, bare icon) */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 text-shark hover:text-black transition-all active:scale-90"
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {mobileMenuOpen ? <X size={22} strokeWidth={2.2} /> : <Menu size={22} strokeWidth={2.2} />}
-          </button>
+            {/* Minimalist Hamburger Toggle (Desktop Popover + Mobile Drawer) */}
+            <div className="relative">
+              <button
+                onClick={() => setMenuOpen((prev) => !prev)}
+                className={`p-2 rounded-full transition-all active:scale-90 ${
+                  menuOpen
+                    ? 'satin-surface text-ink'
+                    : 'text-ink-secondary hover:text-ink hover:bg-black/[0.05] dark:hover:bg-white/[0.06]'
+                }`}
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <X size={20} strokeWidth={2.2} /> : <Menu size={20} strokeWidth={2.2} />}
+              </button>
+
+              {/* Desktop Minimal Popover Menu */}
+              {menuOpen && (
+                <div className="hidden md:block absolute right-0 mt-3 w-64 rounded-2xl satin-bento p-2 shadow-modal z-50">
+                  {/* Minimalistic Theme Switcher */}
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={effectiveDark}
+                    aria-label="Toggle dark theme"
+                    onClick={toggleTheme}
+                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors text-left"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-lg satin-secondary flex items-center justify-center text-ink">
+                        {effectiveDark ? <Moon size={14} /> : <Sun size={14} />}
+                      </span>
+                      <span className="text-[13.5px] font-medium text-ink tracking-tight">
+                        Dark Theme
+                      </span>
+                    </div>
+
+                    <span
+                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+                        effectiveDark ? 'satin-primary' : 'bg-[#D1D1D6]'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                          effectiveDark ? 'translate-x-[18px]' : 'translate-x-[2px]'
+                        }`}
+                      />
+                    </span>
+                  </button>
+
+                  <div className="my-1.5 h-px bg-line" />
+
+                  <div className="flex flex-col space-y-0.5">
+                    <Link
+                      href="/privacy"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+                    >
+                      <span>Privacy Policy</span>
+                      <ArrowUpRight size={13} className="opacity-60" />
+                    </Link>
+                    <Link
+                      href="/terms"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+                    >
+                      <span>Terms of Use</span>
+                      <ArrowUpRight size={13} className="opacity-60" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 
       {/* Mobile Drawer Menu & Backdrop */}
-      {mobileMenuOpen && (
+      {menuOpen && (
         <>
           <div
-            className="fixed inset-0 top-[57px] bg-black/20 backdrop-blur-xs z-30 md:hidden"
-            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 top-[57px] bg-black/50 backdrop-blur-xs z-30 md:hidden"
+            onClick={() => setMenuOpen(false)}
           />
 
-          <div className="fixed inset-x-0 top-[57px] z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-xl px-5 py-5 md:hidden animate-in fade-in slide-in-from-top-2 duration-150">
+          <div
+            className={`fixed inset-x-0 top-[57px] z-40 backdrop-blur-2xl border-b border-line shadow-modal px-5 py-5 md:hidden ${
+              effectiveDark ? 'bg-[#121214]/95' : 'bg-white/95'
+            }`}
+          >
             <nav className="flex flex-col space-y-1">
-              <a
-                href="#how-it-works"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-shark/80 hover:text-shark hover:bg-slate-50 px-3 py-2.5 rounded-xl transition-colors"
+              <Link
+                href="/#how-it-works"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 How It Works
-              </a>
-              <a
-                href="#features"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-shark/80 hover:text-shark hover:bg-slate-50 px-3 py-2.5 rounded-xl transition-colors"
+              </Link>
+              <Link
+                href="/#features"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 Features
-              </a>
-              <a
-                href="#showcase"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-shark/80 hover:text-shark hover:bg-slate-50 px-3 py-2.5 rounded-xl transition-colors"
+              </Link>
+              <Link
+                href="/#showcase"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 Screens
-              </a>
-              <a
-                href="#security"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-shark/80 hover:text-shark hover:bg-slate-50 px-3 py-2.5 rounded-xl transition-colors"
+              </Link>
+              <Link
+                href="/#security"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 Privacy
-              </a>
-              <a
-                href="#faq"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-shark/80 hover:text-shark hover:bg-slate-50 px-3 py-2.5 rounded-xl transition-colors"
+              </Link>
+              <Link
+                href="/#faq"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 FAQ
-              </a>
+              </Link>
             </nav>
 
-            {/* Mobile Download CTA Inside Hamburger Menu */}
-            <div className="pt-4 mt-3 border-t border-slate-100">
+            {/* Minimalistic Dark Theme Switcher Inside Mobile Hamburger */}
+            <div className="pt-3 mt-3 border-t border-line">
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenWaitlist();
-                }}
-                className="w-full py-3 rounded-xl bg-shark hover:bg-black text-white text-[14px] font-semibold tracking-pill shadow-xs transition-all transform active:scale-98 flex items-center justify-center gap-2"
+                type="button"
+                role="switch"
+                aria-checked={effectiveDark}
+                aria-label="Toggle dark theme"
+                onClick={toggleTheme}
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors text-left"
               >
-                <span>Download Keydex</span>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-7 h-7 rounded-lg satin-secondary flex items-center justify-center text-ink">
+                    {effectiveDark ? <Moon size={14} /> : <Sun size={14} />}
+                  </span>
+                  <span className="text-[14px] font-medium text-ink">Dark Theme</span>
+                </div>
+
+                <span
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+                    effectiveDark ? 'satin-primary' : 'bg-[#D1D1D6]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      effectiveDark ? 'translate-x-[18px]' : 'translate-x-[2px]'
+                    }`}
+                  />
+                </span>
               </button>
+            </div>
+
+            {/* Mobile Download CTA */}
+            <div className="pt-3 mt-2 border-t border-line">
+              {onOpenWaitlist ? (
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenWaitlist();
+                  }}
+                  className="w-full py-3 rounded-full satin-primary text-[14px] font-semibold tracking-pill transition-all transform active:scale-98 flex items-center justify-center gap-2"
+                >
+                  <span>Download Keydex</span>
+                </button>
+              ) : (
+                <Link
+                  href="/"
+                  onClick={() => setMenuOpen(false)}
+                  className="w-full py-3 rounded-full satin-primary text-[14px] font-semibold tracking-pill transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Back to Keydex</span>
+                </Link>
+              )}
             </div>
           </div>
         </>
@@ -162,4 +311,3 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
     </>
   );
 }
-

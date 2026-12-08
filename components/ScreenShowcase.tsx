@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   Smartphone,
@@ -15,6 +15,7 @@ import {
   Sparkles,
   Check,
 } from 'lucide-react';
+import { useLandingTheme } from './ThemeProvider';
 
 interface ShowcaseSlide {
   id: string;
@@ -137,46 +138,55 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
 ];
 
 export function ScreenShowcase() {
+  const { theme, mounted } = useLandingTheme();
   const [activeTab, setActiveTab] = useState(0);
   const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
+
+  useEffect(() => {
+    if (mounted) {
+      setThemeMode(theme);
+    }
+  }, [theme, mounted]);
 
   const currentSlide = SHOWCASE_SLIDES[activeTab];
   const activeImage = themeMode === 'dark' ? currentSlide.darkImg : currentSlide.lightImg;
 
   return (
-    <section id="showcase" className="py-20 sm:py-32 bg-[#F8FAFC]">
+    <section id="showcase" className="py-20 sm:py-32 bg-band border-t border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent/10 text-accent text-[12px] font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent-light border border-accent/20 text-accent-text text-[12px] font-semibold tracking-wider uppercase mb-3">
             <Sparkles size={13} />
             <span>Inside the App</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-shark leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-ink leading-tight">
             Crafted to Perfection.
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-shark-muted tracking-body">
+          <p className="mt-3 text-base sm:text-lg text-ink-secondary tracking-body">
             Explore every screen, exactly as it looks on your phone.
           </p>
 
-          {/* Interactive Light / Dark Theme Switcher */}
-          <div className="mt-6 inline-flex items-center p-1 rounded-full bg-white border border-slate-200/90 shadow-xs">
+          {/* Interactive App Theme Preview Switcher */}
+          <div className="mt-6 inline-flex items-center p-1 rounded-full satin-surface">
             <button
               onClick={() => setThemeMode('dark')}
-              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${themeMode === 'dark'
-                ? 'bg-shark text-white shadow-xs'
-                : 'text-slate-500 hover:text-shark'
-                }`}
+              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
+                themeMode === 'dark'
+                  ? 'satin-accent-pill'
+                  : 'text-ink-secondary hover:text-ink'
+              }`}
             >
               <Moon size={13} />
               <span>Dark Theme</span>
             </button>
             <button
               onClick={() => setThemeMode('light')}
-              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${themeMode === 'light'
-                ? 'bg-accent text-white shadow-xs'
-                : 'text-slate-500 hover:text-shark'
-                }`}
+              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
+                themeMode === 'light'
+                  ? 'satin-primary'
+                  : 'text-ink-secondary hover:text-ink'
+              }`}
             >
               <Sun size={13} />
               <span>Light Theme</span>
@@ -184,9 +194,9 @@ export function ScreenShowcase() {
           </div>
         </div>
 
-        {/* Single-Line Screen Category Bar */}
+        {/* Single-Line Satin Screen Category Bar */}
         <div className="flex justify-center mb-10">
-          <div className="p-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
+          <div className="p-1.5 rounded-full satin-surface inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
             {SHOWCASE_SLIDES.map((slide, idx) => {
               const Icon = slide.icon;
               const isActive = activeTab === idx;
@@ -194,12 +204,13 @@ export function ScreenShowcase() {
                 <button
                   key={slide.id}
                   onClick={() => setActiveTab(idx)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${isActive
-                    ? 'bg-shark text-white shadow-xs'
-                    : 'text-slate-600 hover:text-shark hover:bg-slate-100/60'
-                    }`}
+                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
+                    isActive
+                      ? 'satin-accent-pill'
+                      : 'text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
+                  }`}
                 >
-                  <Icon size={14} className={isActive ? 'text-white' : 'text-slate-500'} />
+                  <Icon size={14} className={isActive ? 'opacity-100' : 'opacity-75'} />
                   <span>{slide.title}</span>
                 </button>
               );
@@ -207,19 +218,19 @@ export function ScreenShowcase() {
           </div>
         </div>
 
-        {/* Feature Showcase Card */}
-        <div className="rounded-[40px] p-6 sm:p-12 bg-white border border-slate-200/90 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Feature Showcase Satin Bento Card */}
+        <div className="rounded-[36px] p-6 sm:p-12 satin-bento grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left: Narrative & Highlights (7 cols) */}
           <div className="lg:col-span-7 text-left space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 text-accent font-mono text-[11px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent-light border border-accent/20 text-accent-text font-mono text-[11px] font-bold uppercase tracking-wider">
               <span>{currentSlide.tag}</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-bold tracking-title text-shark leading-tight">
+            <h3 className="text-2xl sm:text-4xl font-bold tracking-title text-ink leading-tight">
               {currentSlide.heading}
             </h3>
 
-            <p className="text-base sm:text-lg text-shark-muted tracking-body leading-relaxed">
+            <p className="text-base sm:text-lg text-ink-secondary tracking-body leading-relaxed">
               {currentSlide.desc}
             </p>
 
@@ -227,15 +238,15 @@ export function ScreenShowcase() {
             <div className="space-y-3 pt-2">
               {currentSlide.bulletPoints.map((point, pIdx) => (
                 <div key={pIdx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-full bg-[#34C759]/15 dark:bg-[#30D158]/16 border border-[#34C759]/30 dark:border-[#30D158]/30 flex items-center justify-center text-[#248A3D] dark:text-[#30D158] shrink-0 mt-0.5">
                     <Check size={12} className="stroke-[3]" />
                   </div>
-                  <span className="text-[14px] text-slate-700 font-medium leading-snug">{point}</span>
+                  <span className="text-[14px] text-ink/90 font-medium leading-snug">{point}</span>
                 </div>
               ))}
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center gap-3 text-[12px] text-slate-500 font-medium">
+            <div className="pt-4 flex flex-wrap items-center gap-3 text-[12px] text-ink-muted font-medium">
               <span>100% On-Device</span>
               <span>·</span>
               <span>Zero Keystroke Tracking</span>
@@ -244,9 +255,10 @@ export function ScreenShowcase() {
             </div>
           </div>
 
-          {/* Right: Raw Titanium Screenshot */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[280px] sm:max-w-[310px] aspect-[9/16] filter drop-shadow-[0_25px_45px_rgba(0,0,0,0.18)] select-none">
+          {/* Right: Device Mockup */}
+          <div className="lg:col-span-5 flex justify-center relative">
+            <div className="absolute inset-6 bg-[#0A84FF]/12 blur-2xl rounded-full pointer-events-none" />
+            <div className="relative w-full max-w-[280px] sm:max-w-[310px] aspect-[9/16] filter drop-shadow-[0_24px_45px_rgba(0,0,0,0.45)] select-none">
               <Image
                 src={activeImage}
                 alt={currentSlide.title}

@@ -98,25 +98,25 @@ export function InteractiveDemo() {
   const currentDemo = SHORTCUT_DEMOS[activeTab];
 
   return (
-    <section id="demo" className="py-20 sm:py-32 bg-white border-y border-slate-200/80">
+    <section id="demo" className="py-20 sm:py-32 bg-canvas border-t border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-[12px] font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent-light border border-accent/20 text-accent-text text-[12px] font-semibold tracking-wider uppercase mb-3">
             <Sparkles size={13} />
             <span>Interactive Simulator</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-shark leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-ink leading-tight">
             Try It in Action.
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-shark-muted tracking-body">
+          <p className="mt-3 text-base sm:text-lg text-ink-secondary tracking-body">
             Select a feature to see how Keydex eliminates app switching.
           </p>
         </div>
 
-        {/* Single-Line Apple Segmented Control */}
+        {/* Single-Line Satin Segmented Filter Bar */}
         <div className="mt-8 sm:mt-10 flex justify-center">
-          <div className="p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
+          <div className="p-1.5 rounded-full satin-surface inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
             {SHORTCUT_DEMOS.map((demo, idx) => {
               const Icon = demo.icon;
               const isActive = activeTab === idx;
@@ -124,12 +124,13 @@ export function InteractiveDemo() {
                 <button
                   key={demo.id}
                   onClick={() => setActiveTab(idx)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${isActive
-                    ? 'bg-shark text-white shadow-xs'
-                    : 'text-slate-600 hover:text-shark hover:bg-white/60'
-                    }`}
+                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
+                    isActive
+                      ? 'satin-accent-pill'
+                      : 'text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
+                  }`}
                 >
-                  <Icon size={14} className={isActive ? 'text-white' : 'text-slate-500'} />
+                  <Icon size={14} className={isActive ? 'opacity-100' : 'opacity-75'} />
                   <span>{demo.label}</span>
                 </button>
               );
@@ -137,42 +138,51 @@ export function InteractiveDemo() {
           </div>
         </div>
 
-        {/* Viewport Box (Apple Standard Clean Two Columns) */}
-        <div className="mt-10 max-w-4xl mx-auto rounded-[36px] p-6 sm:p-10 bg-slate-50/80 border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          {/* Left: Brief Apple-standard narrative (7 cols) */}
+        {/* Viewport Box (Satin Bento Two-Column Stage) */}
+        <div className="mt-10 max-w-4xl mx-auto rounded-[32px] p-6 sm:p-10 satin-bento grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          {/* Left: Narrative (7 cols) */}
           <div className="md:col-span-7 text-left space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[12px] font-semibold text-shark shadow-2xs">
-              <span className="text-slate-400 font-normal">Shortcut:</span>
-              <code className="text-accent font-mono font-bold">&quot;{currentDemo.trigger}&quot;</code>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-recessed border border-line text-[12px] font-semibold text-ink">
+              <span className="text-ink-secondary font-normal">Shortcut:</span>
+              <code className="text-accent-text font-mono font-bold">&quot;{currentDemo.trigger}&quot;</code>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-title text-shark">{currentDemo.title}</h3>
-            <p className="text-[14px] sm:text-[15px] text-shark-muted tracking-body leading-relaxed">{currentDemo.desc}</p>
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-title text-ink">
+              {currentDemo.title}
+            </h3>
+            <p className="text-[14px] sm:text-[15px] text-ink-secondary tracking-body leading-relaxed">
+              {currentDemo.desc}
+            </p>
 
             {/* Candidate Pill State */}
             <div className="space-y-1.5 pt-1">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Keyboard Pill:</div>
-              <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs text-[13px] text-shark font-semibold">
-                <span className="text-[11px] font-mono text-slate-400">&quot;{currentDemo.trigger}&quot;</span>
-                <span className="text-slate-300">→</span>
-                <span className="px-3 py-1 rounded-full bg-[#2C2C2E] text-white font-mono text-[12px] border border-slate-700 flex items-center">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Keyboard Pill:
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-2xl bg-surface-recessed border border-line text-[13px] text-ink font-semibold">
+                <span className="text-[11px] font-mono text-ink-secondary">&quot;{currentDemo.trigger}&quot;</span>
+                <span className="text-ink-muted">→</span>
+                <span className="px-3 py-1 rounded-full satin-secondary text-ink font-mono text-[12px] flex items-center">
                   <span>{currentDemo.pillPreview}</span>
                 </span>
               </div>
             </div>
 
             {/* Live Chat Snippet */}
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
-              <div className="text-[10px] font-bold text-accent uppercase tracking-wider font-mono">Real Interaction:</div>
-              <div className="text-[12px] sm:text-[13px] text-slate-700 font-medium leading-snug">
+            <div className="p-3.5 rounded-2xl bg-surface-recessed border border-line space-y-1">
+              <div className="text-[10px] font-bold text-accent-text uppercase tracking-wider font-mono">
+                Real Interaction:
+              </div>
+              <div className="text-[12px] sm:text-[13px] text-ink/90 font-medium leading-snug">
                 {currentDemo.chatSnippet}
               </div>
             </div>
           </div>
 
-          {/* Right: Real Uncropped 1080x1920 Screenshot (5 cols) */}
-          <div className="md:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.18)] select-none">
+          {/* Right: Device Mockup (5 cols) */}
+          <div className="md:col-span-5 flex justify-center relative">
+            <div className="absolute inset-6 bg-[#0A84FF]/12 blur-2xl rounded-full pointer-events-none" />
+            <div className="relative w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] select-none">
               <Image
                 src={currentDemo.screenshot}
                 alt={currentDemo.title}
