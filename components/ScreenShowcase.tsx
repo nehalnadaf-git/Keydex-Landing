@@ -1,17 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import {
-  Smartphone,
   Layers,
-  ShoppingBag,
-  Calculator,
-  Compass,
-  Clipboard,
+  PlusCircle,
   ShieldCheck,
-  Sun,
-  Moon,
   Sparkles,
   Check,
 } from 'lucide-react';
@@ -42,83 +36,23 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
       'Product Catalog Hub: Manage items, prices, and photos for instant checkout',
       'Smart Filters & Search: Find text, IDs, payment QRs, and PDFs in one tap',
     ],
-    darkImg: '/screenshots/dark/Home Screen.webp',
-    lightImg: '/screenshots/light/Home Screen.webp',
+    darkImg: '/screenshots/v2/dark/home-screen.webp',
+    lightImg: '/screenshots/v2/light/home-screen.webp',
   },
   {
-    id: 'keyboard',
-    title: 'Keyboard',
-    tag: 'Typing Surface',
-    icon: Smartphone,
-    heading: 'A Keyboard You Actually Enjoy Typing On',
-    desc: 'Clean flat keycaps, Glide Swipe-to-Type, tactile haptics, and optional click sounds—designed so every keystroke feels effortless.',
+    id: 'add',
+    title: 'Add Shortcut',
+    tag: 'Template Gallery',
+    icon: PlusCircle,
+    heading: 'Create Shortcuts in Seconds',
+    desc: 'Start from ready-made templates for IDs, UPI Payment QRs, Driving Licence, Bank Details, or build a custom hub.',
     bulletPoints: [
-      'Swipe-to-Type & Quick Digits: Smooth glide typing plus long-press 1–0 keys or optional Number Row',
-      'Instant Suggestion Bar showing real values, photo & PDF page-1 previews',
-      'Spacebar Trackpad & Draw Pad: Glide your cursor or sketch signatures straight into chat',
+      'Dedicated Quick Contact and Product Catalog hubs',
+      'One-tap templates for IDs, payment QRs, bank details, and vehicles',
+      'Combine text, numbers, photos, PDFs, and links in one shortcut',
     ],
-    darkImg: '/screenshots/dark/Keyboard.webp',
-    lightImg: '/screenshots/light/keyboard.webp',
-  },
-  {
-    id: 'wheel',
-    title: 'Quick Wheel',
-    tag: 'Radial Gesture',
-    icon: Compass,
-    heading: 'The Spacebar Radial Dial',
-    desc: 'Hold the spacebar to open a quick radial shortcut wheel. Slide your thumb to select and release to send instantly.',
-    bulletPoints: [
-      'Visual circular previews for photos and identity cards',
-      'Slide-to-choose, release-to-send without lifting your thumb',
-      'Dedicated center hub to cancel gestures anytime',
-    ],
-    darkImg: '/screenshots/demo/Quick wheel.webp',
-    lightImg: '/screenshots/demo/Quick wheel.webp',
-  },
-  {
-    id: 'products',
-    title: 'Catalog',
-    tag: 'In-Keyboard Commerce',
-    icon: ShoppingBag,
-    heading: 'Itemized Cart & Instant Invoicing',
-    desc: 'Tap the catalog icon to open your product list. Pick items, view totals, and send custom payment QR codes in seconds.',
-    bulletPoints: [
-      'Clean product list with instant item counters',
-      'One-tap bill and QR image generation',
-      'Instant custom payment QRs with exact bill amounts included',
-    ],
-    darkImg: '/screenshots/dark/Product screen.webp',
-    lightImg: '/screenshots/light/Product.webp',
-  },
-  {
-    id: 'calc',
-    title: 'Calculator',
-    tag: 'Math & Splitting',
-    icon: Calculator,
-    heading: 'Zero App-Switching Arithmetic',
-    desc: 'Solve math and split bills right above your keyboard. See live answers and tap once to insert them directly into chat.',
-    bulletPoints: [
-      'Live equation results without leaving your conversation',
-      '1-Tap Insertion: Insert plain number, currency, or full equation',
-      'Split group dinners and expenses in one touch',
-    ],
-    darkImg: '/screenshots/dark/Calculator.webp',
-    lightImg: '/screenshots/light/Calculator.webp',
-  },
-  {
-    id: 'clipboard',
-    title: 'Clipboard',
-    tag: 'Universal History',
-    icon: Clipboard,
-    heading: 'Recent & Pinned Clipboard',
-    desc: 'Access your recent copied items, pin important snippets, and tap smart chips to paste verification codes in one touch.',
-    bulletPoints: [
-      'Dedicated Recent and Pinned tabs for fast lookup',
-      'One-tap pin to save critical addresses or links permanently',
-      'Smart code recognition chips for instant OTP pasting',
-    ],
-    darkImg: '/screenshots/dark/Clipboard.webp',
-    lightImg: '/screenshots/light/Clipboard.webp',
+    darkImg: '/screenshots/v2/dark/add-shortcut-screen.webp',
+    lightImg: '/screenshots/v2/light/add-shortcut-screen.webp',
   },
   {
     id: 'settings',
@@ -132,24 +66,18 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
       'Optional password-protected encrypted backups & system clipboard masking',
       'Automatically pauses learning in password and incognito fields',
     ],
-    darkImg: '/screenshots/dark/Settings screen.webp',
-    lightImg: '/screenshots/light/Settings screen.webp',
+    darkImg: '/screenshots/v2/dark/settings-screen.webp',
+    lightImg: '/screenshots/v2/light/settings-screen.webp',
   },
 ];
 
 export function ScreenShowcase() {
-  const { theme, mounted } = useLandingTheme();
+  const { isDark, mounted } = useLandingTheme();
   const [activeTab, setActiveTab] = useState(0);
-  const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
 
-  useEffect(() => {
-    if (mounted) {
-      setThemeMode(theme);
-    }
-  }, [theme, mounted]);
-
-  const currentSlide = SHOWCASE_SLIDES[activeTab];
-  const activeImage = themeMode === 'dark' ? currentSlide.darkImg : currentSlide.lightImg;
+  const effectiveDark = mounted ? isDark : true;
+  const currentSlide = SHOWCASE_SLIDES[activeTab] ?? SHOWCASE_SLIDES[0];
+  const activeImage = effectiveDark ? currentSlide.darkImg : currentSlide.lightImg;
 
   return (
     <section id="showcase" className="py-20 sm:py-32 bg-band border-t border-line">
@@ -161,37 +89,11 @@ export function ScreenShowcase() {
             <span>Inside the App</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-ink leading-tight">
-            Crafted to Perfection.
+            App Screens.
           </h2>
           <p className="mt-3 text-base sm:text-lg text-ink-secondary tracking-body">
             Explore every screen, exactly as it looks on your phone.
           </p>
-
-          {/* Interactive App Theme Preview Switcher */}
-          <div className="mt-6 inline-flex items-center p-1 rounded-full satin-surface">
-            <button
-              onClick={() => setThemeMode('dark')}
-              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
-                themeMode === 'dark'
-                  ? 'satin-accent-pill'
-                  : 'text-ink-secondary hover:text-ink'
-              }`}
-            >
-              <Moon size={13} />
-              <span>Dark Theme</span>
-            </button>
-            <button
-              onClick={() => setThemeMode('light')}
-              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
-                themeMode === 'light'
-                  ? 'satin-primary'
-                  : 'text-ink-secondary hover:text-ink'
-              }`}
-            >
-              <Sun size={13} />
-              <span>Light Theme</span>
-            </button>
-          </div>
         </div>
 
         {/* Single-Line Satin Screen Category Bar */}

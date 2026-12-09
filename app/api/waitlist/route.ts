@@ -63,7 +63,7 @@ function checkInMemoryRateLimit(key: string): boolean {
 }
 
 function getAllowedHostSet(request: NextRequest): { origins: Set<string>; hostnames: Set<string> } {
-  const configured = (process.env.ALLOWED_ORIGINS || 'https://keydex-landing.vercel.app')
+  const configured = (process.env.ALLOWED_ORIGINS || 'https://getkeydex.app,https://keydex-landing.vercel.app')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);

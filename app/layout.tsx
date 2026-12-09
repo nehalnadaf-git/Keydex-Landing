@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
   description:
     'Keydex is a private, local-first shortcut keyboard designed for speed. Instant shortcuts for text, saved snippets, photos, PDFs, contacts, and billing directly where you type.',
-  metadataBase: new URL('https://keydex-landing.vercel.app'),
+  metadataBase: new URL('https://getkeydex.app'),
   applicationName: 'Keydex',
-  authors: [{ name: 'Nehal Nadaf', url: 'https://keydex-landing.vercel.app' }],
+  authors: [{ name: 'Nehal Nadaf', url: 'https://getkeydex.app' }],
   keywords: [
     'Keydex',
     'shortcuts keyboard',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Keydex: Keyboard, Shortcuts — Never Switch Apps Again',
     description: 'Instant shortcuts for text, photos, PDFs, contacts, and billing directly where you type. Local-first privacy, zero keystroke tracking.',
-    url: 'https://keydex-landing.vercel.app',
+    url: 'https://getkeydex.app',
     siteName: 'Keydex',
     locale: 'en_US',
     type: 'website',

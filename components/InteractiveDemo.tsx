@@ -6,68 +6,74 @@ import {
   FileText,
   Image as ImageIcon,
   MessageCircle,
-  QrCode,
+  PenTool,
   Calculator,
   Compass,
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
+import { useLandingTheme } from './ThemeProvider';
 
 const SHORTCUT_DEMOS = [
   {
     id: 'text',
     label: 'Text & IDs',
-    trigger: 'TaxID',
+    trigger: 'Addr',
     icon: FileText,
-    title: 'IDs, Bank & Addresses',
-    desc: 'Paste reference numbers, bank IFSC, or office addresses with one tap. Never leave your conversation.',
-    pillPreview: 'XXXX XXXX 4829',
-    chatSnippet: 'Aarav: "Send your office ref & address ASAP" → Types "TaxID" → Taps "XXXX XXXX 4829" → Sent in 1.2s',
-    screenshot: '/screenshots/demo/Adhar number V2.webp',
+    title: 'Addresses, IDs & Bank Details',
+    desc: 'Paste full addresses, ID numbers, or bank IFSC with one tap. Never leave your conversation.',
+    pillPreview: 'Mantur Road...',
+    chatSnippet: 'Aarav: "Send your full address ASAP" → Types "Addr" → Taps "Mantur Road..." → Sent in 1.2s',
+    darkImg: '/screenshots/v2/dark/text-shortcut.webp',
+    lightImg: '/screenshots/v2/light/text-shortcut.webp',
   },
   {
     id: 'image',
     label: 'Photos',
-    trigger: 'CardImg',
+    trigger: 'Me',
     icon: ImageIcon,
     title: 'Zero-Gallery Photo Insertion',
-    desc: 'Send business cards, passes, or certificates directly into your active chat. Zero gallery hunting.',
-    pillPreview: 'Sample ID Card',
-    chatSnippet: 'Aarav: "Send the pass photo too" → Types "CardImg" → Photo pill → Drops image into chat',
-    screenshot: '/screenshots/demo/Pan Card photo V2.webp',
+    desc: 'Send personal photos, ID cards, or passes directly into your active chat. Zero gallery hunting.',
+    pillPreview: 'My Photo',
+    chatSnippet: 'Aarav: "Send your photo too" → Types "Me" → Photo pill → Drops image straight into chat',
+    darkImg: '/screenshots/v2/dark/my-photo.webp',
+    lightImg: '/screenshots/v2/light/my-photo.webp',
   },
   {
     id: 'contact',
     label: 'Teleport',
-    trigger: 'Rohan',
+    trigger: 'Nehal',
     icon: MessageCircle,
     title: 'Cross-App Chat Jumping',
     desc: 'Teleport directly to Instagram DMs from WhatsApp with one tap. Zero home screen navigation.',
-    pillPreview: 'Rohan (Instagram)',
-    chatSnippet: 'Aarav: "Did Rohan confirm on Instagram?" → Types "Rohan" → 1 tap teleports straight to Instagram DM',
-    screenshot: '/screenshots/demo/Nehal Contact(insta) V2.webp',
+    pillPreview: '@ Nehal',
+    chatSnippet: 'Aarav: "Did Nehal confirm on Instagram?" → Types "Nehal" → 1 tap teleports straight to Instagram DM',
+    darkImg: '/screenshots/v2/dark/insta-quick.webp',
+    lightImg: '/screenshots/v2/light/insta-quick.webp',
   },
   {
-    id: 'billing',
-    label: 'UPI QR',
-    trigger: 'bill 1500',
-    icon: QrCode,
-    title: 'On-The-Fly QR Billing',
-    desc: 'Generate a payment QR code with the exact amount ready. Scan to pay instantly with UPI apps.',
-    pillPreview: 'BILL ₹1500 + UPI',
-    chatSnippet: 'Aarav: "Send payment QR" → Types "bill 1500" → Drops payment QR image in chat',
-    screenshot: '/screenshots/demo/so fast.webp',
+    id: 'draw',
+    label: 'Draw & Sign',
+    trigger: 'Draw Pad',
+    icon: PenTool,
+    title: 'In-Keyboard Sketch & Signature',
+    desc: 'Handwrite notes, draw quick diagrams, or sign documents directly above your keyboard and send as an image.',
+    pillPreview: 'Undo · Clear · Send',
+    chatSnippet: 'Opens Draw Pad from keyboard toolbar → Sketches "Hello" → Taps "Send" straight into WhatsApp',
+    darkImg: '/screenshots/v2/dark/draw-sign.webp',
+    lightImg: '/screenshots/v2/light/draw-sign.webp',
   },
   {
     id: 'calculator',
     label: 'Calculator',
-    trigger: '4800+1200/4',
+    trigger: '2+2',
     icon: Calculator,
-    title: 'In-Chat Expense Splitting',
+    title: 'In-Chat Math & Expense Splitting',
     desc: 'Calculate totals and splits directly inside the keyboard dock. Insert live results into chat with one tap.',
-    pillPreview: 'Insert ₹5,100',
-    chatSnippet: 'Aarav: "What’s each person’s split?" → Opens in-keyboard calculator → Live "= 5,100" → Taps insert',
-    screenshot: '/screenshots/demo/Calculator.webp',
+    pillPreview: '↳ 4  ·  ₹4  ·  2+2 = 4',
+    chatSnippet: 'Opens in-keyboard calculator → Computes "2 + 2 = 4" → 1-tap insert as number, currency, or equation',
+    darkImg: '/screenshots/v2/dark/calculator.webp',
+    lightImg: '/screenshots/v2/light/calculator.webp',
   },
   {
     id: 'wheel',
@@ -78,24 +84,28 @@ const SHORTCUT_DEMOS = [
     desc: 'Hold spacebar for 200ms to open a 5-slot radial dial. Slide your thumb across tools and release to launch.',
     pillPreview: 'Radial Action Dial',
     chatSnippet: 'Holds spacebar → Radial arc fans across keyboard → Slide to select → Release to launch',
-    screenshot: '/screenshots/demo/Quick wheel.webp',
+    darkImg: '/screenshots/v2/dark/quick-wheel.webp',
+    lightImg: '/screenshots/v2/light/quick-wheel.webp',
   },
   {
     id: 'catalog',
     label: 'Catalog',
     trigger: 'Catalog Dock',
     icon: ShoppingBag,
-    title: 'In-Keyboard Cart & Quick Billing',
-    desc: 'Open a 3-column product grid inside your keyboard. Build orders and generate dynamic payment QRs in seconds.',
-    pillPreview: '4 items | Total: ₹8,900',
-    chatSnippet: 'Aarav: "Give me the total price" → Taps bag → Adds items → Total: ₹8,900 → 1-tap "QR Image"',
-    screenshot: '/screenshots/demo/products.webp',
+    title: 'In-Keyboard Cart & Bill +UPI',
+    desc: 'Open a 3-column product grid inside your keyboard. Build orders and send itemized bills or UPI QR codes in seconds.',
+    pillPreview: '6 items • ₹15,700',
+    chatSnippet: 'Aarav: "Give me the total bill" → Taps bag → Picks 6 items (₹15,700) → 1-tap "Bill +UPI"',
+    darkImg: '/screenshots/v2/dark/product-catalog.webp',
+    lightImg: '/screenshots/v2/light/product-catalog.webp',
   },
 ];
 
 export function InteractiveDemo() {
+  const { isDark, mounted } = useLandingTheme();
   const [activeTab, setActiveTab] = useState(0);
   const currentDemo = SHORTCUT_DEMOS[activeTab];
+  const effectiveDark = mounted ? isDark : true;
 
   return (
     <section id="demo" className="py-20 sm:py-32 bg-canvas border-t border-line">
@@ -184,7 +194,7 @@ export function InteractiveDemo() {
             <div className="absolute inset-6 bg-[#0A84FF]/12 blur-2xl rounded-full pointer-events-none" />
             <div className="relative w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] select-none">
               <Image
-                src={currentDemo.screenshot}
+                src={effectiveDark ? currentDemo.darkImg : currentDemo.lightImg}
                 alt={currentDemo.title}
                 fill
                 priority

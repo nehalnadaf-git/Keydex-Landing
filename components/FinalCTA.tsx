@@ -16,28 +16,48 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
   return (
     <footer className="pt-20 pb-12 bg-canvas border-t border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Call to Action Card (Always Dark Satin Flagship Card) */}
+        {/* Call to Action Card (Theme-Aware Satin Flagship Card) */}
         <div
-          className="rounded-3xl p-8 sm:p-14 text-white text-center relative overflow-hidden mb-16 border border-[#0A84FF]/30"
-          style={{
-            backgroundColor: '#0C1018',
-            backgroundImage:
-              'radial-gradient(65% 80% at 95% 100%, rgba(24, 79, 245, 0.36) 0%, rgba(10, 132, 255, 0.16) 45%, rgba(12, 16, 24, 0) 100%), radial-gradient(50% 50% at 5% 0%, rgba(118, 188, 255, 0.11) 0%, rgba(12, 16, 24, 0) 100%)',
-          }}
+          className={`rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden mb-16 border transition-colors ${
+            effectiveDark
+              ? 'text-white border-[#0A84FF]/30'
+              : 'text-ink border-black/[0.08] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.08)]'
+          }`}
+          style={
+            effectiveDark
+              ? {
+                  backgroundColor: '#0C1018',
+                  backgroundImage:
+                    'radial-gradient(65% 80% at 95% 100%, rgba(24, 79, 245, 0.36) 0%, rgba(10, 132, 255, 0.16) 45%, rgba(12, 16, 24, 0) 100%), radial-gradient(50% 50% at 5% 0%, rgba(118, 188, 255, 0.11) 0%, rgba(12, 16, 24, 0) 100%)',
+                }
+              : {
+                  backgroundColor: '#FFFFFF',
+                  backgroundImage:
+                    'radial-gradient(65% 80% at 95% 100%, rgba(0, 122, 255, 0.14) 0%, rgba(90, 200, 250, 0.08) 45%, rgba(255, 255, 255, 0) 100%), radial-gradient(50% 50% at 5% 0%, rgba(0, 122, 255, 0.07) 0%, rgba(255, 255, 255, 0) 100%)',
+                }
+          }
         >
           <div className="max-w-2xl mx-auto space-y-4 relative z-10">
             <div className="w-[92px] h-[92px] sm:w-[108px] sm:h-[108px] relative mx-auto mb-4">
               <Image
-                src="/keyboard-mark-dark.webp"
+                src={effectiveDark ? '/keyboard-mark-dark.webp' : '/keyboard-mark-light.webp'}
                 alt="Keydex"
                 fill
                 className="object-contain"
               />
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-hero text-white leading-tight">
+            <h2
+              className={`text-3xl sm:text-5xl font-bold tracking-hero leading-tight ${
+                effectiveDark ? 'text-white' : 'text-ink'
+              }`}
+            >
               Never Switch <br /> Apps Again.
             </h2>
-            <p className="text-base sm:text-lg text-[#AEAEB2] tracking-body">
+            <p
+              className={`text-base sm:text-lg tracking-body ${
+                effectiveDark ? 'text-[#AEAEB2]' : 'text-ink-secondary'
+              }`}
+            >
               Join the private beta waitlist for Day-1 priority access.
             </p>
 
@@ -45,7 +65,7 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
             <div className="pt-4 flex flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[350px] mx-auto">
               <button
                 onClick={() => onOpenWaitlist('ios')}
-                className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl bg-gradient-to-br from-white to-[#E5E5EA] hover:to-[#F2F2F7] text-black font-semibold text-[12.5px] sm:text-[13.5px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
+                className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl satin-accent-pill font-semibold text-[12.5px] sm:text-[13.5px] transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
               >
                 <svg
                   className="w-5 h-5 fill-current shrink-0"
@@ -61,7 +81,7 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
 
               <button
                 onClick={() => onOpenWaitlist('android')}
-                className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl bg-gradient-to-br from-[#29292D] to-[#1C1C1E] hover:from-[#323237] hover:to-[#232326] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] font-semibold text-[12.5px] sm:text-[13.5px] transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
+                className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl satin-surface font-semibold text-[12.5px] sm:text-[13.5px] transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
               >
                 <svg
                   className="w-5 h-5 shrink-0"

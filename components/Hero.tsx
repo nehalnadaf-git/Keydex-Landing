@@ -12,47 +12,53 @@ const HERO_SLIDES = [
   {
     id: 'text',
     title: 'Text & Number Expansion',
-    screenshot: '/screenshots/demo/Adhar number V2.webp',
-    alt: 'Keydex instant Aadhaar number expansion in WhatsApp',
+    darkImg: '/screenshots/v2/dark/number-shortcut-3.webp',
+    lightImg: '/screenshots/v2/light/number-shortcut-3.webp',
+    alt: 'Keydex instant phone number expansion in WhatsApp',
     reactionText: 'Dispatched in 1.2s',
     reactionContext: 'Zero app switching',
   },
   {
     id: 'photo',
     title: 'Zero-Gallery Photo Drop',
-    screenshot: '/screenshots/demo/Pan Card photo V2.webp',
-    alt: 'Keydex micro-thumbnail PAN card photo drop into chat',
+    darkImg: '/screenshots/v2/dark/my-photo.webp',
+    lightImg: '/screenshots/v2/light/my-photo.webp',
+    alt: 'Keydex micro-thumbnail photo drop into chat',
     reactionText: 'Zero-Gallery Photo Drop',
-    reactionContext: '1-tap ID insertion',
+    reactionContext: '1-tap photo insertion',
   },
   {
     id: 'contact',
     title: 'Cross-App Chat Teleport',
-    screenshot: '/screenshots/demo/Nehal Contact(insta) V2.webp',
+    darkImg: '/screenshots/v2/dark/insta-quick.webp',
+    lightImg: '/screenshots/v2/light/insta-quick.webp',
     alt: 'Keydex 1-tap teleport from WhatsApp to Instagram DM',
     reactionText: '1-Tap Teleport',
     reactionContext: 'WhatsApp to Instagram',
   },
   {
-    id: 'qr',
-    title: 'Dynamic UPI QR Billing',
-    screenshot: '/screenshots/demo/so fast.webp',
-    alt: 'Keydex instant UPI QR code in WhatsApp chat',
-    reactionText: '\u201cbro what are you using so fast?\u201d',
-    reactionContext: 'Dynamic UPI QR',
+    id: 'catalog',
+    title: 'In-Keyboard Cart & Bill +UPI',
+    darkImg: '/screenshots/v2/dark/product-catalog.webp',
+    lightImg: '/screenshots/v2/light/product-catalog.webp',
+    alt: 'Keydex in-keyboard product catalog with instant Bill and UPI QR',
+    reactionText: 'Instant Cart & Bill +UPI',
+    reactionContext: 'Zero app switching',
   },
   {
     id: 'calc',
     title: 'In-Keyboard Math',
-    screenshot: '/screenshots/demo/Calculator.webp',
-    alt: 'Keydex in-keyboard calculator panel with live split calculation',
+    darkImg: '/screenshots/v2/dark/calculator.webp',
+    lightImg: '/screenshots/v2/light/calculator.webp',
+    alt: 'Keydex in-keyboard calculator panel with live result insertion',
     reactionText: 'In-Keyboard Math',
-    reactionContext: 'Live split calculation',
+    reactionContext: 'Live result insertion',
   },
   {
     id: 'wheel',
     title: 'Spacebar Quick Wheel',
-    screenshot: '/screenshots/demo/Quick wheel.webp',
+    darkImg: '/screenshots/v2/dark/quick-wheel.webp',
+    lightImg: '/screenshots/v2/light/quick-wheel.webp',
     alt: 'Keydex spacebar radial dial fanning across keyboard',
     reactionText: '200ms Spacebar Gesture',
     reactionContext: 'Radial tool dial',
@@ -198,7 +204,7 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
                   }`}
                 >
                   <Image
-                    src={slide.screenshot}
+                    src={effectiveDark ? slide.darkImg : slide.lightImg}
                     alt={slide.alt}
                     fill
                     priority={idx <= 1}

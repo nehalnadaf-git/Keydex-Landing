@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://keydex-landing.vercel.app/sitemap.xml',
+    sitemap: 'https://getkeydex.app/sitemap.xml',
   };
 }
