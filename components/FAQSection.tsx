@@ -13,7 +13,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'How secure are my saved shortcuts, text, and files?',
     answer:
-      'Your text shortcuts and clipboard history are AES-GCM encrypted via Android Keystore, and your saved photos, PDFs, and learned words remain inside local app-private sandbox storage. Keydex has zero cloud vault sync and zero keystroke tracking; network access is used solely by Google Play Billing / RevenueCat to verify optional Pro purchases.',
+      'Your text shortcuts and clipboard history are AES-GCM encrypted via Android Keystore, and your saved photos, PDFs, and learned words remain inside local app-private sandbox storage. Keydex has zero cloud shortcut sync and zero keystroke tracking; network access is used solely by Google Play Billing / RevenueCat to verify optional Pro purchases.',
     highlight: 'Local-First On-Device Storage',
   },
   {
@@ -43,8 +43,8 @@ const FAQS: FAQItem[] = [
   {
     question: 'Which mobile platforms are supported?',
     answer:
-      'Keydex is launching natively on Android first, with full Google Play support. An iPhone keyboard version is planned next.',
-    highlight: 'Android First · iOS Coming Soon',
+      'Keydex is available now on Android via Google Play. An iPhone keyboard version is planned next.',
+    highlight: 'Live on Android · iOS Coming Soon',
   },
 ];
 

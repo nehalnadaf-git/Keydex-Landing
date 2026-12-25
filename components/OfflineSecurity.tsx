@@ -19,11 +19,11 @@ export function OfflineSecurity() {
 
           <h2 className="text-3xl sm:text-5xl font-bold tracking-title text-ink leading-tight relative z-10">
             Zero Keystroke Tracking. <br />
-            Your Vault Stays on Your Phone.
+            Your Shortcuts Stay on Your Phone.
           </h2>
 
           <p className="mt-4 text-base sm:text-lg text-ink-secondary tracking-body max-w-2xl mx-auto relative z-10">
-            Third-party keyboards often monitor your typing. Keydex is architected so we never log, sync, or store your keystrokes or vault items — network access is used solely by Google Play Billing / RevenueCat for optional Pro purchases.
+            Third-party keyboards often monitor your typing. Keydex is architected so we never log, sync, or store your keystrokes or saved shortcuts — network access is used solely by Google Play Billing / RevenueCat for optional Pro purchases.
           </p>
 
           {/* 3 Core Security Pillars */}
@@ -34,7 +34,7 @@ export function OfflineSecurity() {
               </div>
               <h4 className="font-bold text-ink text-[15px] tracking-tight">Zero Keystroke Tracking</h4>
               <p className="text-[13px] text-ink-secondary tracking-body leading-relaxed">
-                Your typing, passwords, and clipboard stay on-device. No keystroke logs, no ad SDKs, and no remote vault servers—ever.
+                Your typing, passwords, and clipboard stay on-device. No keystroke logs, no ad SDKs, and no remote shortcut servers—ever.
               </p>
             </div>
 

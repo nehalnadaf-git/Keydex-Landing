@@ -43,7 +43,7 @@ export function FounderNote() {
                   <strong className="text-ink font-semibold">Never switch apps again.</strong>
                 </p>
                 <p>
-                  My personal promise: Keydex will always keep your keystrokes and vault private on your device, with zero keystroke tracking and zero cloud vault servers.
+                  My personal promise: Keydex will always keep your keystrokes and shortcuts private on your device, with zero keystroke tracking and zero cloud shortcut servers.
                 </p>
               </div>
 

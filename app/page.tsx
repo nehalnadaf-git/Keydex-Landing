@@ -30,7 +30,7 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
       {/* 1. Sticky Navigation */}
-      <Navigation onOpenWaitlist={openWaitlist} />
+      <Navigation />
 
       {/* 2. Hero Section with Handheld Mockup & Floating Chips */}
       <Hero onOpenWaitlist={openWaitlist} />

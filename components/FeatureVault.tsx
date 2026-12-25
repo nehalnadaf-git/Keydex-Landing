@@ -33,7 +33,7 @@ const PILLARS = [
   },
   {
     title: 'Spacebar Quick Wheel',
-    desc: 'Hold spacebar for 200ms to open a radial dial overlay. Slide across shortcuts, contacts, Draw pad, and tools to launch.',
+    desc: 'Hold spacebar for 260ms to open a radial dial overlay. Slide across shortcuts, contacts, Draw pad, and tools to launch.',
     icon: Compass,
   },
   {

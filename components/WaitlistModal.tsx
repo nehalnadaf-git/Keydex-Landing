@@ -93,10 +93,10 @@ export function WaitlistModal({
         {!submitted ? (
           <div>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
-              Join the Waitlist.
+              Join the iOS Waitlist.
             </h3>
             <p className="mt-1.5 text-[14px] text-ink-secondary leading-relaxed">
-              Be the first to experience Keydex. We’ll notify you when early access opens.
+              Keydex is live now on Android. Enter your email to get notified when Keydex launches on iPhone.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -135,9 +135,21 @@ export function WaitlistModal({
                     <span>Joining...</span>
                   </>
                 ) : (
-                  <span>Get Early Access</span>
+                  <span>Notify Me for iOS</span>
                 )}
               </button>
+
+              <p className="text-[12.5px] text-ink-secondary text-center">
+                On Android?{' '}
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.nehalnadaf.keydex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-accent hover:underline"
+                >
+                  Download on Google Play
+                </a>
+              </p>
 
               <p className="text-[11.5px] text-ink-muted text-center leading-relaxed pt-0.5">
                 By joining, you consent to store your email (plus rate-limit metadata via Upstash Redis and Google Forms) solely for early-access invites. Request deletion anytime at{' '}
@@ -168,7 +180,7 @@ export function WaitlistModal({
               <span className="font-semibold text-ink">
                 {platform === 'ios' ? 'iOS' : 'Android'}
               </span>
-              . We’ll send your invitation to:
+              . We’ll send your launch invite to:
             </p>
 
             <div className="inline-block px-3.5 py-1.5 rounded-lg bg-surface-2 border border-line text-ink text-[13px] font-medium font-mono">

@@ -81,7 +81,7 @@ const SHORTCUT_DEMOS = [
     trigger: 'Hold Space',
     icon: Compass,
     title: 'Radial Action Dial',
-    desc: 'Hold spacebar for 200ms to open a 5-slot radial dial. Slide your thumb across tools and release to launch.',
+    desc: 'Hold spacebar for 260ms to open a 5-slot radial dial. Slide your thumb across tools and release to launch.',
     pillPreview: 'Radial Action Dial',
     chatSnippet: 'Holds spacebar → Radial arc fans across keyboard → Slide to select → Release to launch',
     darkImg: '/screenshots/v2/dark/quick-wheel.webp',

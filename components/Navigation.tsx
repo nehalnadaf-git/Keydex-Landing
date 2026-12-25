@@ -10,7 +10,8 @@ interface NavigationProps {
   onOpenWaitlist?: (platform?: 'ios' | 'android') => void;
 }
 
-export function Navigation({ onOpenWaitlist }: NavigationProps) {
+export function Navigation({ onOpenWaitlist: _onOpenWaitlist }: NavigationProps) {
+  void _onOpenWaitlist;
   const { isDark, toggleTheme, mounted } = useLandingTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,21 +110,14 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
 
           {/* Right Controls: Download CTA + Universal Home Hamburger */}
           <div className="flex items-center gap-2.5" ref={desktopMenuRef}>
-            {onOpenWaitlist ? (
-              <button
-                onClick={() => onOpenWaitlist()}
-                className="hidden md:inline-flex items-center justify-center px-5 py-2 rounded-full satin-accent-pill text-[13px] font-semibold tracking-pill transition-all transform active:scale-95"
-              >
-                Download
-              </button>
-            ) : (
-              <Link
-                href="/"
-                className="hidden md:inline-flex items-center justify-center px-5 py-2 rounded-full satin-accent-pill text-[13px] font-semibold tracking-pill transition-all transform active:scale-95"
-              >
-                Get Keydex
-              </Link>
-            )}
+            <a
+              href="https://play.google.com/store/apps/details?id=com.nehalnadaf.keydex"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center justify-center px-5 py-2 rounded-full satin-accent-pill text-[13px] font-semibold tracking-pill transition-all transform active:scale-95"
+            >
+              Download
+            </a>
 
             {/* Minimalist Hamburger Toggle (Desktop Popover + Mobile Drawer) */}
             <div className="relative">
@@ -285,25 +279,15 @@ export function Navigation({ onOpenWaitlist }: NavigationProps) {
 
             {/* Mobile Download CTA */}
             <div className="pt-3 mt-2 border-t border-line">
-              {onOpenWaitlist ? (
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onOpenWaitlist();
-                  }}
-                  className="w-full py-3 rounded-full satin-primary text-[14px] font-semibold tracking-pill transition-all transform active:scale-98 flex items-center justify-center gap-2"
-                >
-                  <span>Download Keydex</span>
-                </button>
-              ) : (
-                <Link
-                  href="/"
-                  onClick={() => setMenuOpen(false)}
-                  className="w-full py-3 rounded-full satin-primary text-[14px] font-semibold tracking-pill transition-all flex items-center justify-center gap-2"
-                >
-                  <span>Back to Keydex</span>
-                </Link>
-              )}
+              <a
+                href="https://play.google.com/store/apps/details?id=com.nehalnadaf.keydex"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="w-full py-3 rounded-full satin-primary text-[14px] font-semibold tracking-pill transition-all transform active:scale-98 flex items-center justify-center gap-2"
+              >
+                <span>Download on Google Play</span>
+              </a>
             </div>
           </div>
         </>
