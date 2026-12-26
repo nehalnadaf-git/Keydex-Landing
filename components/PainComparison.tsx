@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { XCircle, CheckCircle2, Check, X } from 'lucide-react';
 

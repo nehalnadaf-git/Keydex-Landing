@@ -1,7 +1,6 @@
-'use client';
-
 import React from 'react';
-import { Shield, Lock, WifiOff, Smartphone } from 'lucide-react';
+import Link from 'next/link';
+import { Shield, Lock, WifiOff, Smartphone, ArrowRight } from 'lucide-react';
 
 export function OfflineSecurity() {
   return (
@@ -32,7 +31,7 @@ export function OfflineSecurity() {
               <div className="w-10 h-10 rounded-xl satin-secondary flex items-center justify-center text-ink">
                 <WifiOff size={18} />
               </div>
-              <h4 className="font-bold text-ink text-[15px] tracking-tight">Zero Keystroke Tracking</h4>
+              <h3 className="font-bold text-ink text-[15px] tracking-tight">Zero Keystroke Tracking</h3>
               <p className="text-[13px] text-ink-secondary tracking-body leading-relaxed">
                 Your typing, passwords, and clipboard stay on-device. No keystroke logs, no ad SDKs, and no remote shortcut servers—ever.
               </p>
@@ -42,7 +41,7 @@ export function OfflineSecurity() {
               <div className="w-10 h-10 rounded-xl satin-secondary flex items-center justify-center text-ink">
                 <Smartphone size={18} />
               </div>
-              <h4 className="font-bold text-ink text-[15px] tracking-tight">On-Device Storage</h4>
+              <h3 className="font-bold text-ink text-[15px] tracking-tight">On-Device Storage</h3>
               <p className="text-[13px] text-ink-secondary tracking-body leading-relaxed">
                 Text shortcuts and clipboard history use AES-GCM encryption; saved photos and PDFs stay inside your phone&apos;s private app sandbox with zero cloud sync.
               </p>
@@ -52,11 +51,29 @@ export function OfflineSecurity() {
               <div className="w-10 h-10 rounded-xl satin-secondary flex items-center justify-center text-ink">
                 <Lock size={18} />
               </div>
-              <h4 className="font-bold text-ink text-[15px] tracking-tight">Password Field Safe</h4>
+              <h3 className="font-bold text-ink text-[15px] tracking-tight">Password Field Safe</h3>
               <p className="text-[13px] text-ink-secondary tracking-body leading-relaxed">
                 Automatically pauses predictions and lexicon learning in password and incognito fields across all apps.
               </p>
             </div>
+          </div>
+
+          <div className="mt-8 relative z-10 flex flex-wrap items-center justify-center gap-4 text-[13px] font-semibold">
+            <Link
+              href="/features/private-offline-keyboard"
+              className="inline-flex items-center gap-1.5 text-accent-text hover:underline"
+            >
+              <span>Read full security architecture</span>
+              <ArrowRight size={14} />
+            </Link>
+            <span className="text-ink-muted">·</span>
+            <Link
+              href="/compare/keydex-vs-futo-heliboard"
+              className="inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink"
+            >
+              <span>Compare vs FUTO &amp; HeliBoard</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
       </div>

@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useLandingTheme } from './ThemeProvider';
+import { useWaitlist } from './WaitlistContext';
 
 interface HeroProps {
-  onOpenWaitlist: (platform?: 'ios' | 'android') => void;
+  onOpenWaitlist?: (platform?: 'ios' | 'android') => void;
 }
 
 const HERO_SLIDES = [
@@ -67,8 +68,11 @@ const HERO_SLIDES = [
 
 export function Hero({ onOpenWaitlist }: HeroProps) {
   const { isDark, mounted } = useLandingTheme();
+  const contextWaitlist = useWaitlist();
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+
+  const currentSlide = HERO_SLIDES[activeSlide];
 
   useEffect(() => {
     if (isPaused) return;
@@ -79,7 +83,13 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
   }, [isPaused]);
 
   const effectiveDark = mounted ? isDark : true;
-  const currentSlide = HERO_SLIDES[activeSlide];
+  const handleOpenWaitlist = (platform?: 'ios' | 'android') => {
+    if (onOpenWaitlist) {
+      onOpenWaitlist(platform);
+    } else {
+      contextWaitlist.openWaitlist(platform);
+    }
+  };
 
   return (
     <section className="relative pt-24 pb-16 sm:pt-36 sm:pb-28 overflow-hidden satin-hero-glow">
@@ -117,11 +127,17 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
           Everything you need, right where you type.
         </p>
 
+        {/* Answer-First Category Descriptor (Clear for Search & AI Engines) */}
+        <p className="mt-3.5 text-[14px] sm:text-[15.5px] leading-relaxed text-ink-secondary max-w-2xl mx-auto">
+          Keydex is a private, offline shortcut keyboard for Android. Save text, numbers, photos, PDFs, and contacts once on-device—then paste them, calculate splits, or send dynamic UPI QR and PayPal/Venmo payment links inside WhatsApp, Instagram, Telegram, or any app.
+        </p>
+
         {/* Dual Store Badges */}
         <div className="mt-7 sm:mt-10 flex flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[360px] mx-auto">
           {/* Apple App Store (iOS Waitlist — Coming Soon) */}
           <button
-            onClick={() => onOpenWaitlist('ios')}
+            type="button"
+            onClick={() => handleOpenWaitlist('ios')}
             className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl satin-surface transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
           >
             <svg
@@ -209,7 +225,7 @@ export function Hero({ onOpenWaitlist }: HeroProps) {
                     src={effectiveDark ? slide.darkImg : slide.lightImg}
                     alt={slide.alt}
                     fill
-                    priority={idx <= 1}
+                    priority={idx === 0}
                     sizes="(max-width: 640px) 310px, (max-width: 768px) 350px, 370px"
                     className="object-contain pointer-events-none"
                   />

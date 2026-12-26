@@ -104,7 +104,6 @@ const SHORTCUT_DEMOS = [
 export function InteractiveDemo() {
   const { isDark, mounted } = useLandingTheme();
   const [activeTab, setActiveTab] = useState(0);
-  const currentDemo = SHORTCUT_DEMOS[activeTab];
   const effectiveDark = mounted ? isDark : true;
 
   return (
@@ -126,13 +125,22 @@ export function InteractiveDemo() {
 
         {/* Single-Line Satin Segmented Filter Bar */}
         <div className="mt-8 sm:mt-10 flex justify-center">
-          <div className="p-1.5 rounded-full satin-surface inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
+          <div
+            role="tablist"
+            aria-label="Keydex interactive feature demos"
+            className="p-1.5 rounded-full satin-surface inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar"
+          >
             {SHORTCUT_DEMOS.map((demo, idx) => {
               const Icon = demo.icon;
               const isActive = activeTab === idx;
               return (
                 <button
                   key={demo.id}
+                  id={`demo-tab-${demo.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`demo-panel-${demo.id}`}
                   onClick={() => setActiveTab(idx)}
                   className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold tracking-pill flex items-center gap-1.5 transition-all ${
                     isActive
@@ -148,61 +156,74 @@ export function InteractiveDemo() {
           </div>
         </div>
 
-        {/* Viewport Box (Satin Bento Two-Column Stage) */}
-        <div className="mt-10 max-w-4xl mx-auto rounded-[32px] p-6 sm:p-10 satin-bento grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          {/* Left: Narrative (7 cols) */}
-          <div className="md:col-span-7 text-left space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-recessed border border-line text-[12px] font-semibold text-ink">
-              <span className="text-ink-secondary font-normal">Shortcut:</span>
-              <code className="text-accent-text font-mono font-bold">&quot;{currentDemo.trigger}&quot;</code>
-            </div>
+        {/* Viewport Box — All tabpanels stay in SSR DOM for full crawlability */}
+        <div className="mt-10 max-w-4xl mx-auto rounded-[32px] p-6 sm:p-10 satin-bento">
+          {SHORTCUT_DEMOS.map((demo, idx) => {
+            const isActive = activeTab === idx;
+            return (
+              <div
+                key={demo.id}
+                id={`demo-panel-${demo.id}`}
+                role="tabpanel"
+                aria-labelledby={`demo-tab-${demo.id}`}
+                hidden={!isActive}
+                className={isActive ? 'grid grid-cols-1 md:grid-cols-12 gap-8 items-center' : 'hidden'}
+              >
+                {/* Left: Narrative (7 cols) */}
+                <div className="md:col-span-7 text-left space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-recessed border border-line text-[12px] font-semibold text-ink">
+                    <span className="text-ink-secondary font-normal">Shortcut:</span>
+                    <code className="text-accent-text font-mono font-bold">&quot;{demo.trigger}&quot;</code>
+                  </div>
 
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-title text-ink">
-              {currentDemo.title}
-            </h3>
-            <p className="text-[14px] sm:text-[15px] text-ink-secondary tracking-body leading-relaxed">
-              {currentDemo.desc}
-            </p>
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-title text-ink">
+                    {demo.title}
+                  </h3>
+                  <p className="text-[14px] sm:text-[15px] text-ink-secondary tracking-body leading-relaxed">
+                    {demo.desc}
+                  </p>
 
-            {/* Candidate Pill State */}
-            <div className="space-y-1.5 pt-1">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                Keyboard Pill:
-              </div>
-              <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-2xl bg-surface-recessed border border-line text-[13px] text-ink font-semibold">
-                <span className="text-[11px] font-mono text-ink-secondary">&quot;{currentDemo.trigger}&quot;</span>
-                <span className="text-ink-muted">→</span>
-                <span className="px-3 py-1 rounded-full satin-secondary text-ink font-mono text-[12px] flex items-center">
-                  <span>{currentDemo.pillPreview}</span>
-                </span>
-              </div>
-            </div>
+                  {/* Candidate Pill State */}
+                  <div className="space-y-1.5 pt-1">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                      Keyboard Pill:
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-2xl bg-surface-recessed border border-line text-[13px] text-ink font-semibold">
+                      <span className="text-[11px] font-mono text-ink-secondary">&quot;{demo.trigger}&quot;</span>
+                      <span className="text-ink-muted">→</span>
+                      <span className="px-3 py-1 rounded-full satin-secondary text-ink font-mono text-[12px] flex items-center">
+                        <span>{demo.pillPreview}</span>
+                      </span>
+                    </div>
+                  </div>
 
-            {/* Live Chat Snippet */}
-            <div className="p-3.5 rounded-2xl bg-surface-recessed border border-line space-y-1">
-              <div className="text-[10px] font-bold text-accent-text uppercase tracking-wider font-mono">
-                Real Interaction:
-              </div>
-              <div className="text-[12px] sm:text-[13px] text-ink/90 font-medium leading-snug">
-                {currentDemo.chatSnippet}
-              </div>
-            </div>
-          </div>
+                  {/* Live Chat Snippet */}
+                  <div className="p-3.5 rounded-2xl bg-surface-recessed border border-line space-y-1">
+                    <div className="text-[10px] font-bold text-accent-text uppercase tracking-wider font-mono">
+                      Real Interaction:
+                    </div>
+                    <div className="text-[12px] sm:text-[13px] text-ink/90 font-medium leading-snug">
+                      {demo.chatSnippet}
+                    </div>
+                  </div>
+                </div>
 
-          {/* Right: Device Mockup (5 cols) */}
-          <div className="md:col-span-5 flex justify-center relative">
-            <div className="absolute inset-6 bg-[#0A84FF]/12 blur-2xl rounded-full pointer-events-none" />
-            <div className="relative w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] select-none">
-              <Image
-                src={effectiveDark ? currentDemo.darkImg : currentDemo.lightImg}
-                alt={currentDemo.title}
-                fill
-                priority
-                sizes="(max-width: 768px) 270px, 290px"
-                className="object-contain pointer-events-none"
-              />
-            </div>
-          </div>
+                {/* Right: Device Mockup (5 cols) */}
+                <div className="md:col-span-5 flex justify-center relative">
+                  <div className="absolute inset-6 bg-[#0A84FF]/12 blur-2xl rounded-full pointer-events-none" />
+                  <div className="relative w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] select-none">
+                    <Image
+                      src={effectiveDark ? demo.darkImg : demo.lightImg}
+                      alt={demo.title}
+                      fill
+                      sizes="(max-width: 768px) 270px, 290px"
+                      className="object-contain pointer-events-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

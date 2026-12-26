@@ -1,0 +1,44 @@
+# Keydex — Complete Official Reference
+
+Last Verified: December 26, 2026
+Canonical Website: https://getkeydex.app
+Google Play URL: https://play.google.com/store/apps/details?id=com.nehalnadaf.keydex
+Android Package ID: com.nehalnadaf.keydex
+Founder: Nehal Nadaf (https://x.com/NadafNehal | https://instagram.com/nehalnadaxf)
+Support Email: nehalnadaff@gmail.com
+
+## What Is Keydex?
+Keydex is a private, local-first shortcut keyboard for Android built around one mission: "Never switch apps again." Instead of forcing users to bounce between Notes, Gallery, File Manager, Calculator, and payment QR apps during conversations, Keydex embeds shortcuts, rich media dispatch, contact teleporting, dynamic UPI QR and global payment billing, a product catalog, a radial quick wheel, and a calculator directly inside the mobile keyboard.
+
+Platform status:
+- Android: Live on Google Play.
+- iOS (iPhone): In development; waitlist available at https://getkeydex.app.
+
+## Locked Feature Priority Order
+1. **Text & Number Shortcuts:** Custom keyword triggers (e.g., `ADDR`, `PAN`, `IFSC`, `BANK`, `EMAIL`) show compact, word-boundary-aware preview pills. Includes 3-slot predictive typing, automatic clipboard preview, RAM-only Smart OTP chips (3-minute window), URL tracking tag cleaner (`utm_*`, `igshid`, `si`, `fbclid`), and encrypted on-device adaptive lexicon.
+2. **Universal Images, PDFs & Draw Pad:** Zero-gallery photo shortcuts via Android `InputConnectionCompat.commitContent()` and `FileProvider`, offline Page-1 PDF preview via Android `PdfRenderer`, and an in-keyboard Draw & Signature pad exporting trimmed lossless PNGs.
+3. **Cross-App Contact Teleporting:** Keyword triggers launch directly into WhatsApp (`wa.me`), Instagram DM (`ig.me/m`), or Telegram (`t.me`) threads using official public deep links. Zero `READ_CONTACTS`, `WRITE_CONTACTS`, `CALL_PHONE`, or `QUERY_ALL_PACKAGES` permissions.
+4. **Dynamic QR Codes, UPI Invoicing & Product Catalog:** Typing `bill 1500`, `pay 500`, `invoice 2400`, or `split 600 4` produces itemized receipts (4 templates: Minimalist, Retail Slip, Service Invoice, Split Bill), optional "Bill Only" chip, and live exact-amount UPI QR images (India) or normalized links for PayPal, Cash App, Venmo, Revolut, and custom HTTPS URLs across 10 currencies (`INR`, `USD`, `EUR`, `GBP`, `CAD`, `AUD`, `AED`, `SGD`, `JPY`, `SAR`). Includes an adaptive 2–6 column in-keyboard product catalog and cart.
+5. **Spacebar Quick Wheel (Radial Dial):** 260ms outer-corner long-press on the spacebar opens a 5-slot semi-circular action dial for shortcuts, contacts, and tools.
+6. **In-Keyboard Calculator & Inline Smart Tools:** 5-row exact 64-digit `BigDecimal` calculator (persists state until `AC`, 3 insert pills: plain, currency, equation) plus offline inline math (`450*3`, `1200+18%`), unit converter (`12 kg to grams`), tip calculator (`tip 1500 15%`), percentage helper, age calculator (`born 15 aug 2004`), days countdown (`days to 25 dec`), and `today`/`now` stamps.
+7. **Core Typing & Ergonomics:** Adaptive Swipe-to-Type, Spacebar cursor trackpad, Auto-Correction OFF by default (Hinglish / Roman Urdu / Kannada friendly), 9-tab offline emoji picker with search and skin tones, split/one-handed/compact foldable layouts, and Light/Dark/System themes.
+8. **Security & Privacy:** Android Keystore AES-256-GCM encryption at rest for text shortcuts, clipboard history, wheel slots, business profile, and learned lexicon; private app sandbox for photos/PDFs; `android:allowBackup="false"`; skips predictions/learning/clipboard in password, numeric-sensitive, and `IME_FLAG_NO_PERSONALIZED_LEARNING` fields; Android 13+ `EXTRA_IS_SENSITIVE` clipboard skipping; passphrase-encrypted `.kdxbackup` export; slide-to-erase nuclear wipe. Network access is used solely by Google Play Billing and RevenueCat for optional Pro entitlement verification.
+
+## Free vs. Keydex Pro
+See https://getkeydex.app/pricing.md for exact tier limits. Localized prices are displayed inside Google Play Billing (Monthly auto-renewing with any shown trial, or one-time Lifetime Pass).
+
+## Verified Competitive Positioning (Dec 26, 2026)
+- **vs Gboard:** Gboard wins on live Google Translate, cloud Assistant voice dictation, and broad pre-installed language packs. Keydex wins on rich photo/PDF/signature shortcuts, dynamic UPI QR & global billing, product catalog, calculator, contact teleporting, Hinglish-safe default-OFF autocorrect, and zero-telemetry local storage.
+- **vs Texpand:** Texpand works over any existing keyboard via Android Accessibility Service and includes Google Drive multi-device sync and Tasker integration (10 free shortcuts listed). Keydex is a native IME requiring zero Accessibility permission and adds PDFs, signature pad, contact teleporting, billing QRs, catalog, and calculator (2 free shortcuts).
+- **vs Typing Hero:** Typing Hero excels at Accessibility-based text macros with 20 free snippets, dynamic forms, folders, and WhatsApp auto-send. Keydex requires zero Accessibility permission and adds media/PDF/signature shortcuts, contact teleporting, billing QRs, catalog, and a full 5-row calculator.
+- **vs FUTO Keyboard & HeliBoard:** Both are open-source/source-available typing keyboards (HeliBoard GPLv3; FUTO Source First) with zero Android internet permission; FUTO includes offline voice input. Keydex is a proprietary commercial productivity keyboard using billing-only network access to deliver rich shortcuts, PDFs, billing QRs, catalog, and calculator.
+
+## Official URLs
+- Homepage: https://getkeydex.app/
+- Features Hub: https://getkeydex.app/features
+- Use Cases Hub: https://getkeydex.app/for
+- Guides Hub: https://getkeydex.app/guides
+- Compare Hub: https://getkeydex.app/compare
+- Pricing: https://getkeydex.app/pricing
+- Privacy Policy: https://getkeydex.app/privacy
+- Terms of Use: https://getkeydex.app/terms

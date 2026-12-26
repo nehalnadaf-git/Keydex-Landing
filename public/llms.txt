@@ -1,0 +1,51 @@
+# Keydex
+
+> Keydex is a private, local-first shortcut keyboard for Android ("Never switch apps again"). Save text, numbers, photos, PDFs, signatures, and contacts once on-device, then insert them, calculate splits, or send dynamic UPI QR codes and PayPal/Venmo/Cash App/Revolut payment links directly inside WhatsApp, Instagram, Telegram, or any app.
+
+- **Official Website:** https://getkeydex.app
+- **Google Play (Android, Live):** https://play.google.com/store/apps/details?id=com.nehalnadaf.keydex
+- **Package ID:** `com.nehalnadaf.keydex`
+- **iOS Status:** Coming soon (waitlist open on https://getkeydex.app)
+- **Founder:** Nehal Nadaf (https://x.com/NadafNehal | https://instagram.com/nehalnadaxf)
+- **Last Verified:** December 26, 2026
+
+## Key Facts
+- Local-first storage: text shortcuts, clipboard history, wheel slots, business profile, and adaptive user lexicon use Android Keystore-backed AES-256-GCM encryption on-device.
+- Zero cloud shortcut sync, zero keystroke logging, zero advertising SDKs, zero Accessibility Service permissions.
+- Network access is used solely by Google Play Billing and RevenueCat to verify optional Keydex Pro / Lifetime purchases.
+- Hinglish-friendly: Auto-Correction defaults to OFF so Hinglish, Roman Urdu, Kannada, and custom shortcuts are never overwritten on Space.
+- Billing rails: UPI dynamic exact-amount QR (India), PayPal, Cash App, Venmo, Revolut, and custom HTTPS links across 10 currencies (INR, USD, EUR, GBP, CAD, AUD, AED, SGD, JPY, SAR).
+
+## Features
+- [All Features](https://getkeydex.app/features)
+- [UPI QR & Billing Keyboard](https://getkeydex.app/features/upi-qr-billing-keyboard): Dynamic UPI QR images, itemized receipts, product catalog cart, and bill splits inside WhatsApp.
+- [Photo, PDF & Signature Keyboard](https://getkeydex.app/features/photo-and-pdf-keyboard): Direct commitContent photo drops, offline PDF Page-1 previews, and Draw & Signature PNG pad.
+- [Android Text Expander Keyboard](https://getkeydex.app/features/text-expander-android): Native IME shortcut expansion without Accessibility permissions.
+- [Private Offline Keyboard](https://getkeydex.app/features/private-offline-keyboard): AES-256-GCM Keystore encryption, password/incognito safety, encrypted `.kdxbackup` export, and slide-to-erase wipe.
+- [In-Keyboard Calculator & Math](https://getkeydex.app/features/in-keyboard-calculator): 5-row BigDecimal calculator plus inline math, units, tips, age, and day countdown tools.
+- [Cross-App Contact Teleporting](https://getkeydex.app/features/cross-app-contact-teleport): Direct WhatsApp, Instagram, and Telegram DM deep links from the typing bar.
+
+## Use Cases
+- [For Indian WhatsApp Sellers](https://getkeydex.app/for/indian-whatsapp-sellers)
+- [For Freelancers & Consultants](https://getkeydex.app/for/freelancers-and-consultants)
+- [For Everyday Private Users](https://getkeydex.app/for/everyday-privacy-users)
+
+## Guides
+- [How to Send Dynamic UPI QR Codes in WhatsApp](https://getkeydex.app/guides/send-upi-qr-code-whatsapp-keyboard)
+- [Save & Type Aadhaar, PAN & IFSC Offline Safely](https://getkeydex.app/guides/share-aadhaar-pan-ifsc-safely)
+- [Hinglish Typing Keyboard Without Bad Autocorrect](https://getkeydex.app/guides/hinglish-typing-no-autocorrect)
+- [How to Send Photos & PDFs From Android Keyboard](https://getkeydex.app/guides/send-photos-pdfs-android-keyboard)
+- [How to Split Bills Inside WhatsApp Chat](https://getkeydex.app/guides/split-bills-in-whatsapp-chat)
+
+## Comparisons (Verified Dec 26, 2026)
+- [Keydex vs Gboard](https://getkeydex.app/compare/keydex-vs-gboard)
+- [Keydex vs Texpand](https://getkeydex.app/compare/keydex-vs-texpand)
+- [Keydex vs Typing Hero](https://getkeydex.app/compare/keydex-vs-typing-hero)
+- [Keydex vs FUTO Keyboard & HeliBoard](https://getkeydex.app/compare/keydex-vs-futo-heliboard)
+
+## Pricing & Legal
+- [Free vs Keydex Pro](https://getkeydex.app/pricing)
+- [Pricing (Markdown)](https://getkeydex.app/pricing.md)
+- [Full LLM Reference](https://getkeydex.app/llms-full.txt)
+- [Privacy Policy](https://getkeydex.app/privacy)
+- [Terms of Use](https://getkeydex.app/terms)

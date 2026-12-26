@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navigation } from '@/components/Navigation';
+import { buildPageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Terms of Use — Keydex',
-  description: 'Terms of Use, billing terms, financial disclaimers, and legal disclosures for Keydex.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Use | Keydex',
+  description:
+    'Terms of Use, Free vs Keydex Pro billing disclosures, Google Play subscription rules, and legal information for Keydex.',
+  path: '/terms',
+});
 
 export default function TermsOfUsePage() {
   return (

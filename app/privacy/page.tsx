@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navigation } from '@/components/Navigation';
+import { buildPageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Keydex',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy | Keydex',
   description:
     'How Keydex protects your keystrokes, shortcuts, files, and waitlist information under Indian DPDP Act, IT Rules, and GDPR principles.',
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPolicyPage() {
   return (

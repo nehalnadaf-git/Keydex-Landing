@@ -1,6 +1,4 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
 import { AppIntegrationRibbon } from '@/components/AppIntegrationRibbon';
@@ -9,68 +7,55 @@ import { PainComparison } from '@/components/PainComparison';
 import { InteractiveDemo } from '@/components/InteractiveDemo';
 import { ScreenShowcase } from '@/components/ScreenShowcase';
 import { FeatureVault } from '@/components/FeatureVault';
+import { ComparisonTable } from '@/components/ComparisonTable';
 import { OfflineSecurity } from '@/components/OfflineSecurity';
 import { FAQSection } from '@/components/FAQSection';
 import { FounderNote } from '@/components/FounderNote';
 import { FinalCTA } from '@/components/FinalCTA';
-import { WaitlistModal } from '@/components/WaitlistModal';
 
 export default function LandingPage() {
-  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
-  const [selectedPlatform, setSelectedPlatform] = useState<'ios' | 'android'>('ios');
-
-  const openWaitlist = (platform?: 'ios' | 'android') => {
-    if (platform) {
-      setSelectedPlatform(platform);
-    }
-    setIsWaitlistOpen(true);
-  };
-  const closeWaitlist = () => setIsWaitlistOpen(false);
-
   return (
-    <main className="min-h-screen bg-canvas text-ink">
+    <>
       {/* 1. Sticky Navigation */}
       <Navigation />
 
-      {/* 2. Hero Section with Handheld Mockup & Floating Chips */}
-      <Hero onOpenWaitlist={openWaitlist} />
+      <main className="min-h-screen bg-canvas text-ink">
+        {/* 2. Hero Section with Answer-First Lead & Mockup */}
+        <Hero />
 
-      {/* 3. App Integration Ribbon (Works inside WhatsApp, Instagram, etc.) */}
-      <AppIntegrationRibbon />
+        {/* 3. App Integration Ribbon */}
+        <AppIntegrationRibbon />
 
-      {/* 4. Effortless 3-Step Mechanics (How It Works) */}
-      <HowItWorks />
+        {/* 4. Effortless 3-Step Mechanics */}
+        <HowItWorks />
 
-      {/* 5. Pain Point vs Solution Comparison (The Transformation) */}
-      <PainComparison />
+        {/* 5. Pain Point vs Solution Comparison */}
+        <PainComparison />
 
-      {/* 6. Interactive Keyboard Simulator (Synced with Viral Video) */}
-      <InteractiveDemo />
+        {/* 6. Interactive Keyboard Simulator (All Tabs in SSR DOM) */}
+        <InteractiveDemo />
 
-      {/* 7. Real Screenshot Showcase & Theme Switcher (Look Inside Keydex) */}
-      <ScreenShowcase />
+        {/* 7. Real Screenshot Showcase (All Tabs in SSR DOM) */}
+        <ScreenShowcase />
 
-      {/* 8. The 6 Locked Feature Pillars */}
-      <FeatureVault />
+        {/* 8. The 6 Locked Feature Pillars (Linked to Dedicated Pages) */}
+        <FeatureVault />
 
-      {/* 9. 100% Offline & Armored Privacy Guarantee */}
-      <OfflineSecurity />
+        {/* 9. Verified Side-by-Side Comparison Table */}
+        <ComparisonTable />
 
-      {/* 10. Frequently Asked Questions (Objection Busters) */}
-      <FAQSection />
+        {/* 10. Local-First & Encrypted Privacy Guarantee */}
+        <OfflineSecurity />
 
-      {/* 11. Founder Note & Story */}
-      <FounderNote />
+        {/* 11. Frequently Asked Questions (All Answers in SSR DOM) */}
+        <FAQSection />
 
-      {/* 12. Final CTA & Footer */}
-      <FinalCTA onOpenWaitlist={openWaitlist} />
+        {/* 12. Founder Note & Story */}
+        <FounderNote />
+      </main>
 
-      {/* 13. Exclusive Early Access Modal */}
-      <WaitlistModal
-        isOpen={isWaitlistOpen}
-        onClose={closeWaitlist}
-        defaultPlatform={selectedPlatform}
-      />
-    </main>
+      {/* 13. Final CTA & 4-Column SEO Link Hub Footer */}
+      <FinalCTA />
+    </>
   );
 }

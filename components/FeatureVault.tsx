@@ -1,6 +1,5 @@
-'use client';
-
 import React from 'react';
+import Link from 'next/link';
 import {
   FileText,
   Image as ImageIcon,
@@ -8,6 +7,7 @@ import {
   QrCode,
   Compass,
   Calculator,
+  ArrowRight,
 } from 'lucide-react';
 
 const PILLARS = [
@@ -15,31 +15,37 @@ const PILLARS = [
     title: 'Text & Number Shortcuts',
     desc: 'Save any text or number you repeat—addresses, quick replies, bank IFSCs, or Aadhaar IDs. Type a keyword to paste in one tap.',
     icon: FileText,
+    href: '/features/text-expander-android',
   },
   {
     title: 'Zero-Gallery Photo, PDF & Draw',
     desc: 'Insert saved photos, document scans, PDFs, or handwritten signatures and sketches directly into chat in one tap.',
     icon: ImageIcon,
+    href: '/features/photo-and-pdf-keyboard',
   },
   {
     title: 'Cross-App Teleporting',
     desc: 'Jump directly into WhatsApp, Instagram, or Telegram chats from the typing bar, and auto-clean tracking tags from copied links.',
     icon: MessageCircle,
+    href: '/features/cross-app-contact-teleport',
   },
   {
     title: 'Dynamic QR & Global Billing',
     desc: 'Type "bill 1500" to send itemized receipts, PayPal/Venmo/Cash App/Revolut/UPI links, and live payment QR images from your cart.',
     icon: QrCode,
+    href: '/features/upi-qr-billing-keyboard',
   },
   {
     title: 'Spacebar Quick Wheel',
     desc: 'Hold spacebar for 260ms to open a radial dial overlay. Slide across shortcuts, contacts, Draw pad, and tools to launch.',
     icon: Compass,
+    href: '/features',
   },
   {
     title: 'In-Keyboard Calculator & Math',
     desc: 'Compute totals, convert units, and split group bills inside any chat. Insert live results in one tap without switching apps.',
     icon: Calculator,
+    href: '/features/in-keyboard-calculator',
   },
 ];
 
@@ -65,23 +71,30 @@ export function FeatureVault() {
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div
+              <Link
                 key={pillar.title}
-                className="rounded-3xl p-7 sm:p-8 satin-bento-interactive flex flex-col justify-start space-y-5"
+                href={pillar.href}
+                className="rounded-3xl p-7 sm:p-8 satin-bento-interactive flex flex-col justify-between space-y-5 group"
               >
-                <div className="w-11 h-11 rounded-xl satin-secondary flex items-center justify-center text-ink">
-                  <Icon size={20} className="stroke-[2]" />
+                <div className="space-y-5">
+                  <div className="w-11 h-11 rounded-xl satin-secondary flex items-center justify-center text-ink">
+                    <Icon size={20} className="stroke-[2]" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-ink group-hover:text-accent-text transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[14px] text-ink-secondary leading-relaxed tracking-body">
+                      {pillar.desc}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-[14px] text-ink-secondary leading-relaxed tracking-body">
-                    {pillar.desc}
-                  </p>
-                </div>
-              </div>
+                <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-accent-text">
+                  Learn more <ArrowRight size={13} />
+                </span>
+              </Link>
             );
           })}
         </div>

@@ -90,21 +90,21 @@ export function Navigation({ onOpenWaitlist: _onOpenWaitlist }: NavigationProps)
           </Link>
 
           {/* Center Desktop Links */}
-          <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium tracking-body text-ink-secondary">
-            <Link href="/#how-it-works" className="hover:text-ink transition-colors">
-              How It Works
-            </Link>
-            <Link href="/#features" className="hover:text-ink transition-colors">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7 text-[14px] font-medium tracking-body text-ink-secondary">
+            <Link href="/features" className="hover:text-ink transition-colors">
               Features
             </Link>
-            <Link href="/#showcase" className="hover:text-ink transition-colors">
-              Screens
+            <Link href="/compare" className="hover:text-ink transition-colors">
+              Compare
             </Link>
-            <Link href="/#security" className="hover:text-ink transition-colors">
+            <Link href="/guides" className="hover:text-ink transition-colors">
+              Guides
+            </Link>
+            <Link href="/pricing" className="hover:text-ink transition-colors">
+              Pricing
+            </Link>
+            <Link href="/privacy" className="hover:text-ink transition-colors">
               Privacy
-            </Link>
-            <Link href="/#faq" className="hover:text-ink transition-colors">
-              FAQ
             </Link>
           </nav>
 
@@ -172,6 +172,22 @@ export function Navigation({ onOpenWaitlist: _onOpenWaitlist }: NavigationProps)
 
                   <div className="flex flex-col space-y-0.5">
                     <Link
+                      href="/for"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+                    >
+                      <span>Use Cases</span>
+                      <ArrowUpRight size={13} className="opacity-60" />
+                    </Link>
+                    <Link
+                      href="/#showcase"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
+                    >
+                      <span>App Screens</span>
+                      <ArrowUpRight size={13} className="opacity-60" />
+                    </Link>
+                    <Link
                       href="/privacy"
                       onClick={() => setMenuOpen(false)}
                       className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-ink-secondary hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
@@ -208,41 +224,48 @@ export function Navigation({ onOpenWaitlist: _onOpenWaitlist }: NavigationProps)
               effectiveDark ? 'bg-[#121214]/95' : 'bg-white/95'
             }`}
           >
-            <nav className="flex flex-col space-y-1">
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
               <Link
-                href="/#how-it-works"
-                onClick={() => setMenuOpen(false)}
-                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
-              >
-                How It Works
-              </Link>
-              <Link
-                href="/#features"
+                href="/features"
                 onClick={() => setMenuOpen(false)}
                 className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 Features
               </Link>
               <Link
-                href="/#showcase"
+                href="/for"
                 onClick={() => setMenuOpen(false)}
                 className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
-                Screens
+                Use Cases
               </Link>
               <Link
-                href="/#security"
+                href="/compare"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
+              >
+                Compare
+              </Link>
+              <Link
+                href="/guides"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
+              >
+                Guides
+              </Link>
+              <Link
+                href="/pricing"
+                onClick={() => setMenuOpen(false)}
+                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
+              >
+                Pricing
+              </Link>
+              <Link
+                href="/privacy"
                 onClick={() => setMenuOpen(false)}
                 className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
               >
                 Privacy
-              </Link>
-              <Link
-                href="/#faq"
-                onClick={() => setMenuOpen(false)}
-                className="text-[15px] font-semibold text-ink-secondary hover:text-ink px-3 py-2.5 rounded-xl transition-colors"
-              >
-                FAQ
               </Link>
             </nav>
 

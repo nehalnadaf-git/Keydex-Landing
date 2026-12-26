@@ -4,14 +4,25 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLandingTheme } from './ThemeProvider';
+import { useWaitlist } from './WaitlistContext';
+import { PLAY_STORE_URL } from '@/lib/site';
 
 interface FinalCTAProps {
-  onOpenWaitlist: (platform?: 'ios' | 'android') => void;
+  onOpenWaitlist?: (platform?: 'ios' | 'android') => void;
 }
 
 export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
   const { isDark, mounted } = useLandingTheme();
+  const contextWaitlist = useWaitlist();
   const effectiveDark = mounted ? isDark : true;
+
+  const handleOpenWaitlist = (platform?: 'ios' | 'android') => {
+    if (onOpenWaitlist) {
+      onOpenWaitlist(platform);
+    } else {
+      contextWaitlist.openWaitlist(platform);
+    }
+  };
 
   return (
     <footer className="pt-20 pb-12 bg-canvas border-t border-line">
@@ -64,7 +75,8 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
             {/* Install Badges */}
             <div className="pt-4 flex flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[350px] mx-auto">
               <button
-                onClick={() => onOpenWaitlist('ios')}
+                type="button"
+                onClick={() => handleOpenWaitlist('ios')}
                 className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl satin-surface font-semibold text-[12.5px] sm:text-[13.5px] transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
               >
                 <svg
@@ -80,7 +92,7 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
               </button>
 
               <a
-                href="https://play.google.com/store/apps/details?id=com.nehalnadaf.keydex"
+                href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 h-[48px] min-w-[146px] px-3.5 sm:px-4 rounded-xl satin-accent-pill font-semibold text-[12.5px] sm:text-[13.5px] transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-2"
@@ -115,8 +127,69 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
           </div>
         </div>
 
+        {/* Structured 4-Column SEO Link Hub */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 text-left text-[13px]">
+          <div className="space-y-3">
+            <div className="font-bold text-ink uppercase tracking-wider text-[11px]">
+              Features
+            </div>
+            <ul className="space-y-2 text-ink-secondary">
+              <li><Link href="/features" className="hover:text-ink transition-colors">All Features</Link></li>
+              <li><Link href="/features/upi-qr-billing-keyboard" className="hover:text-ink transition-colors">UPI QR &amp; Billing</Link></li>
+              <li><Link href="/features/photo-and-pdf-keyboard" className="hover:text-ink transition-colors">Photo, PDF &amp; Draw</Link></li>
+              <li><Link href="/features/text-expander-android" className="hover:text-ink transition-colors">Text Expander</Link></li>
+              <li><Link href="/features/private-offline-keyboard" className="hover:text-ink transition-colors">Offline Privacy</Link></li>
+              <li><Link href="/features/in-keyboard-calculator" className="hover:text-ink transition-colors">Calculator &amp; Math</Link></li>
+              <li><Link href="/features/cross-app-contact-teleport" className="hover:text-ink transition-colors">Contact Teleporting</Link></li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <div className="font-bold text-ink uppercase tracking-wider text-[11px]">
+              Use Cases &amp; Compare
+            </div>
+            <ul className="space-y-2 text-ink-secondary">
+              <li><Link href="/for/indian-whatsapp-sellers" className="hover:text-ink transition-colors">Indian WhatsApp Sellers</Link></li>
+              <li><Link href="/for/freelancers-and-consultants" className="hover:text-ink transition-colors">Freelancers &amp; Consultants</Link></li>
+              <li><Link href="/for/everyday-privacy-users" className="hover:text-ink transition-colors">Everyday Private Users</Link></li>
+              <li><Link href="/compare/keydex-vs-gboard" className="hover:text-ink transition-colors">Keydex vs Gboard</Link></li>
+              <li><Link href="/compare/keydex-vs-texpand" className="hover:text-ink transition-colors">Keydex vs Texpand</Link></li>
+              <li><Link href="/compare/keydex-vs-typing-hero" className="hover:text-ink transition-colors">Keydex vs Typing Hero</Link></li>
+              <li><Link href="/compare/keydex-vs-futo-heliboard" className="hover:text-ink transition-colors">Keydex vs FUTO &amp; HeliBoard</Link></li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <div className="font-bold text-ink uppercase tracking-wider text-[11px]">
+              Guides
+            </div>
+            <ul className="space-y-2 text-ink-secondary">
+              <li><Link href="/guides" className="hover:text-ink transition-colors">All Guides</Link></li>
+              <li><Link href="/guides/send-upi-qr-code-whatsapp-keyboard" className="hover:text-ink transition-colors">UPI QR in WhatsApp</Link></li>
+              <li><Link href="/guides/share-aadhaar-pan-ifsc-safely" className="hover:text-ink transition-colors">Aadhaar, PAN &amp; IFSC</Link></li>
+              <li><Link href="/guides/hinglish-typing-no-autocorrect" className="hover:text-ink transition-colors">Hinglish Without Autocorrect</Link></li>
+              <li><Link href="/guides/send-photos-pdfs-android-keyboard" className="hover:text-ink transition-colors">Photos &amp; PDFs Keyboard</Link></li>
+              <li><Link href="/guides/split-bills-in-whatsapp-chat" className="hover:text-ink transition-colors">Split Bills in WhatsApp</Link></li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <div className="font-bold text-ink uppercase tracking-wider text-[11px]">
+              Product &amp; Legal
+            </div>
+            <ul className="space-y-2 text-ink-secondary">
+              <li><Link href="/pricing" className="hover:text-ink transition-colors">Free vs Pro</Link></li>
+              <li><Link href="/privacy" className="hover:text-ink transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-ink transition-colors">Terms of Use</Link></li>
+              <li><a href="/llms.txt" className="hover:text-ink transition-colors">llms.txt</a></li>
+              <li><a href="/llms-full.txt" className="hover:text-ink transition-colors">llms-full.txt</a></li>
+              <li><a href="/pricing.md" className="hover:text-ink transition-colors">pricing.md</a></li>
+            </ul>
+          </div>
+        </div>
+
         {/* Footer Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-line text-[13px] text-ink-secondary">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-line text-[13px] text-ink-secondary">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 relative flex items-center justify-center">
               <Image
@@ -131,22 +204,8 @@ export function FinalCTA({ onOpenWaitlist }: FinalCTAProps) {
             <span>© {new Date().getFullYear()} All rights reserved.</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 font-medium">
-            <Link href="/#how-it-works" className="hover:text-ink transition-colors">
-              How It Works
-            </Link>
-            <Link href="/#features" className="hover:text-ink transition-colors">
-              Features
-            </Link>
-            <Link href="/#showcase" className="hover:text-ink transition-colors">
-              Screens
-            </Link>
-            <Link href="/privacy" className="hover:text-ink transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-ink transition-colors">
-              Terms
-            </Link>
+          <div className="text-[12px] text-ink-muted">
+            Local-first Android shortcut keyboard · Zero keystroke tracking
           </div>
         </div>
       </div>
