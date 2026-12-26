@@ -9,7 +9,7 @@ import { buildPageMetadata, PLAY_STORE_URL, LAST_VERIFIED_LABEL } from '@/lib/si
 export const metadata = buildPageMetadata({
   title: 'Keydex Free vs Pro: Plans & Limits',
   description:
-    'See exactly what is included in Keydex Free (typing, swipe, clipboard, OTP, 2 shortcuts) vs Keydex Pro (unlimited shortcuts, UPI QR, catalog, calc, Quick Wheel).',
+    'Compare Keydex Free (typing, swipe, clipboard, OTP, 2 shortcuts) vs Keydex Pro (unlimited shortcuts, UPI QR, catalog, calculator, and Quick Wheel dial).',
   path: '/pricing',
 });
 

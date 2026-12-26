@@ -10,7 +10,7 @@ import { buildPageMetadata, LAST_VERIFIED_LABEL } from '@/lib/site';
 export const metadata = buildPageMetadata({
   title: 'Compare Keydex vs Gboard, Texpand & More',
   description:
-    'Honest, verified Android keyboard comparisons (Dec 2026): Keydex vs Gboard, Texpand, Typing Hero, FUTO Keyboard, and HeliBoard.',
+    'Honest, verified Android keyboard comparisons (Dec 2026): Keydex vs Gboard, Texpand, Typing Hero, FUTO Keyboard, and HeliBoard for privacy & shortcuts.',
   path: '/compare',
 });
 

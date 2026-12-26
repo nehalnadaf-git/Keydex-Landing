@@ -100,7 +100,7 @@ export const COMPETITOR_COMPARISONS: CompetitorComparison[] = [
     shortName: 'Gboard',
     title: 'Keydex vs Gboard: Shortcuts, Photos & UPI QR',
     metaDescription:
-      'Compare Keydex vs Gboard for Android in 2026: rich text, photo, and PDF shortcuts, dynamic UPI QR billing, Hinglish typing, privacy, and Translate.',
+      'Compare Keydex vs Gboard for Android (Dec 2026): rich text, photo, and PDF shortcuts, dynamic UPI QR billing, Hinglish typing, privacy, and Translate.',
     h1: 'Keydex vs Gboard: Which Android Keyboard Fits You?',
     badge: 'Comparison · Verified Dec 2026',
     verifiedDate: 'December 26, 2026',
@@ -228,7 +228,7 @@ export const COMPETITOR_COMPARISONS: CompetitorComparison[] = [
     shortName: 'Texpand',
     title: 'Keydex vs Texpand: Native Keyboard vs Expander',
     metaDescription:
-      'Compare Keydex vs Texpand for Android (Dec 2026): zero Accessibility permission, PDF & UPI QR billing, calculator, Drive sync, and image shortcuts.',
+      'Compare Keydex vs Texpand for Android (Dec 2026): zero Accessibility permission, PDF & UPI QR billing, calculator, Drive sync, and quick image shortcuts.',
     h1: 'Keydex vs Texpand: Native Shortcut Keyboard vs Text Expander',
     badge: 'Comparison · Verified Dec 2026',
     verifiedDate: 'December 26, 2026',

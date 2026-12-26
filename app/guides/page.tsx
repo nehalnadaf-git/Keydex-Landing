@@ -10,7 +10,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata = buildPageMetadata({
   title: 'Guides: UPI QR, Hinglish, PDFs & Splits | Keydex',
   description:
-    'Step-by-step Android guides: send dynamic UPI QR codes in WhatsApp, store Aadhaar/PAN/IFSC offline, type Hinglish without bad autocorrect, and split bills in chat.',
+    'Android guides: send dynamic UPI QR codes in WhatsApp, store Aadhaar/PAN/IFSC offline safely, type Hinglish without autocorrect, and split bills fast.',
   path: '/guides',
 });
 

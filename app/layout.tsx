@@ -22,7 +22,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('keydex-th
 const homeMeta = buildPageMetadata({
   title: 'Offline Shortcut Keyboard & Text Expander | Keydex',
   description:
-    'Private offline shortcut keyboard for Android. Paste text, photos, PDFs, contacts & dynamic UPI QR or PayPal links in 1 tap. Zero keystroke tracking.',
+    'Private offline shortcut keyboard for Android. Paste text, photos, PDFs, contacts, dynamic UPI QR & PayPal links in 1 tap with zero keystroke tracking.',
   path: '/',
   keywords: [
     'Keydex',

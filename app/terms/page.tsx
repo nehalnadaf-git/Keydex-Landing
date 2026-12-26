@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Use | Keydex',
   description:
-    'Terms of Use, Free vs Keydex Pro billing disclosures, Google Play subscription rules, and legal information for Keydex.',
+    'Read the Keydex Terms of Use, Free vs Keydex Pro tier limits, Google Play subscription and refund rules, billing terms, and official legal disclosures.',
   path: '/terms',
 });
 

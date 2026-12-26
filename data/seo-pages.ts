@@ -135,7 +135,7 @@ export const FEATURE_PAGES: SeoPageEntry[] = [
     cardDesc: 'Send saved ID photos, product cards, Page-1 preview PDFs, and handwritten signatures directly into chats with zero gallery scrolling.',
     title: 'Photo & PDF Keyboard for Android | Keydex',
     metaDescription:
-      'Send saved photos, payment QR codes, PDF menus, brochures, and handwritten signatures straight from your Android keyboard without opening Gallery.',
+      'Send saved photos, payment QR codes, PDF menus, brochures, and handwritten signatures straight from your Android keyboard without opening your Gallery.',
     h1: 'Send Photos, PDFs & Signatures Straight From Your Keyboard',
     answerFirst:
       'Keydex lets you store important photos, ID cards, product shots, and PDF documents once inside private on-device storage, then insert them directly into WhatsApp, Telegram, or Messages in one tap via Android commitContent. It also includes an in-keyboard Draw & Signature pad that sends clean transparent-trimmed PNG images straight into chat.',
@@ -209,7 +209,7 @@ export const FEATURE_PAGES: SeoPageEntry[] = [
     cardDesc: 'Expand addresses, numbers, emails, bank details, and replies in 1 tap—without granting Android Accessibility Service access.',
     title: 'Android Text Expander Keyboard (No Accessibility)',
     metaDescription:
-      'Replace repetitive typing with a native Android text expander keyboard. Save text, numbers, addresses, and IDs with AES-256 encryption and zero Accessibility API.',
+      'Replace repetitive typing with a native Android text expander keyboard. Save text, numbers, addresses, and IDs offline with zero Accessibility API access.',
     h1: 'Native Text Expander Keyboard for Android — Zero Accessibility Needed',
     answerFirst:
       'Keydex is a native Android text expander keyboard that saves frequently used text, numbers, addresses, emails, and replies inside encrypted on-device storage. Type a short keyword like "ADDR", "BANK", or "EMAIL" and tap the preview pill to paste the full entry instantly—without granting Android’s sensitive Accessibility Service permission.',
@@ -357,7 +357,7 @@ export const FEATURE_PAGES: SeoPageEntry[] = [
     cardDesc: '5-row BigDecimal calculator plus inline math, unit conversion, tip calculator, age countdown, and days-to-date tools.',
     title: 'In-Keyboard Calculator & Inline Math | Keydex',
     metaDescription:
-      'Calculate totals, percentages, tips, unit conversions, ages, and date countdowns directly inside any Android chat using Keydex’s offline calculator.',
+      'Calculate totals, percentages, tips, unit conversions, ages, and date countdowns directly inside any Android chat using Keydex’s offline calculator tool.',
     h1: 'In-Keyboard Calculator & Smart Inline Math Tools',
     answerFirst:
       'Keydex builds a 5-row BigDecimal calculator and instant inline utility suite directly into your Android keyboard. Compute totals, type "450*3" or "1200+18%", convert units ("12 kg to grams"), calculate tips, or check ages and day countdowns—all 100% offline—then tap once to insert the formatted answer straight into chat.',
@@ -592,7 +592,7 @@ export const USE_CASE_PAGES: SeoPageEntry[] = [
     cardDesc: 'Keep home addresses, ID numbers, passport/licence scans, family contacts, and clean URLs strictly encrypted on your phone.',
     title: 'Everyday Private Shortcut Keyboard for Android | Keydex',
     metaDescription:
-      'Store home addresses, phone numbers, ID cards, and family contacts offline with AES-256-GCM encryption and zero keystroke tracking using Keydex.',
+      'Store home addresses, phone numbers, ID cards, and family contacts offline with AES-256-GCM encryption and zero keystroke tracking on Android with Keydex.',
     h1: 'Everything You Repeat Every Day — Private & Offline',
     answerFirst:
       'Keydex helps everyday Android users stop retyping home addresses, phone numbers, emails, Wi-Fi codes, and ID details. Save them once in AES-256-GCM encrypted local storage—alongside clean ID photos and frequent family contacts—and insert them into any app in a second with zero cloud sync or tracking.',
@@ -735,7 +735,7 @@ export const GUIDE_PAGES: SeoPageEntry[] = [
     cardDesc: 'How to store repeated Indian ID numbers, bank details, and addresses for 1-tap typing without cloud notes or trackers.',
     title: 'Save & Type Aadhaar, PAN & IFSC Offline Safely',
     metaDescription:
-      'Stop keeping Aadhaar, PAN, and bank IFSC in unsecured cloud notes. Save them locally with AES-256-GCM encryption and paste in 1 tap using Keydex.',
+      'Stop keeping Aadhaar, PAN, and bank IFSC in unsecured cloud notes. Save them locally with AES-256-GCM encryption and paste in 1 tap on Android with Keydex.',
     h1: 'How to Save & Paste Aadhaar, PAN, Bank IFSC & Addresses Safely Offline',
     answerFirst:
       'Instead of leaving Aadhaar, PAN, GSTIN, or bank IFSC numbers inside cloud-synced notes or WhatsApp "Message Yourself" chats, save them once inside Keydex on Android. Keydex encrypts text shortcuts locally using Android Keystore AES-256-GCM with zero cloud sync, letting you type a keyword like "PAN" or "IFSC" and paste cleanly in one tap.',
@@ -923,7 +923,7 @@ export const GUIDE_PAGES: SeoPageEntry[] = [
     cardDesc: 'Type "split 600 4" or "split 70 x 4" to calculate per-person shares and send clean split slips with exact payment QRs.',
     title: 'How to Split Bills Directly Inside WhatsApp Chat',
     metaDescription:
-      'Calculate equal shares and send exact-amount payment requests or dynamic UPI QRs directly inside WhatsApp group chats using Keydex’s split engine.',
+      'Calculate equal shares and send exact-amount payment requests or dynamic UPI QRs directly inside WhatsApp group chats using Keydex’s offline split tool.',
     h1: 'How to Split Group Bills Inside WhatsApp Without Leaving Chat',
     answerFirst:
       'Inside Keydex Keyboard on Android, typing natural phrases like "split 1200 4", "split 100+50 3", or "split 70 x 4" calculates each person’s exact share right above the keys. Tap the [ SPLIT ] receipt pill to drop a clear breakdown into WhatsApp—plus a dynamic UPI QR chip pre-filled with that exact per-person amount.',

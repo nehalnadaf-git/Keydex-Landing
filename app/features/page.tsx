@@ -10,7 +10,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata = buildPageMetadata({
   title: 'Features: Shortcuts, UPI QR, PDFs & Calc | Keydex',
   description:
-    'Explore every Keydex Android keyboard feature: text & number shortcuts, zero-gallery photo/PDF drops, Draw & Sign, contact teleporting, dynamic UPI QR billing, and calculator.',
+    'Explore Keydex Android keyboard features: text & number shortcuts, photo and PDF drops, Draw & Sign, contact teleport, UPI QR billing, and calculator.',
   path: '/features',
 });
 

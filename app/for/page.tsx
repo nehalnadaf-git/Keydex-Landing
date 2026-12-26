@@ -10,7 +10,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata = buildPageMetadata({
   title: 'Use Cases: Sellers, Freelancers & Daily | Keydex',
   description:
-    'See how Indian WhatsApp sellers, global freelancers, and privacy-focused Android users save hours every week with Keydex shortcut keyboard.',
+    'See how Indian WhatsApp sellers, global freelancers, and privacy-focused Android users save hours each week with the Keydex offline shortcut keyboard.',
   path: '/for',
 });
 

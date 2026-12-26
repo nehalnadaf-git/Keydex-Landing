@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy | Keydex',
   description:
-    'How Keydex protects your keystrokes, shortcuts, files, and waitlist information under Indian DPDP Act, IT Rules, and GDPR principles.',
+    'Read how Keydex protects your keystrokes, shortcuts, files, and waitlist email under India’s DPDP Act, IT Rules, and GDPR local-first privacy policies.',
   path: '/privacy',
 });
 
