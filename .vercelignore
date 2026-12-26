@@ -1,4 +1,4 @@
-data/
+data/*.csv
 .tmp/
 .env
 .env.*
